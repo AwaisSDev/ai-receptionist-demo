@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SearchOn.me — Jobs, internships, scholarships &amp; hackathons</title>
+  <meta name="description" content="Curated opportunities, final-year project ideas and practical guides for students and fresh graduates. Free to read, always.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-brief" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.7V17c0 .6-.5 1-1 1.2C7.9 18.8 7 20.2 7 22M14 14.7V17c0 .6.5 1 1 1.2 1.1.6 2 2 2 3.8M18 2H6v7a6 6 0 0 0 12 0z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+  <symbol id="i-unlock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M12 3v18"/></symbol>
+  <symbol id="i-board" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18"/></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M22 3H2l8 9.5V19l4 2v-8.5z"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4.1 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3.3.3 1.4 1.3 2.8 2.5 2.8z"/></symbol>
+  <symbol id="i-logo" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4.5 4.5"/></symbol>
+</svg>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a href="#" class="logo" aria-label="SearchOn.me home">
+      <span class="logo-mark"><svg class="i i-sm" style="stroke-width:2.5"><use href="#i-logo"/></svg></span>
+      <span>SearchOn<span class="muted">.me</span></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#opportunities">Jobs</a>
+      <a href="#opportunities">Internships</a>
+      <a href="#opportunities">Scholarships</a>
+      <a href="#opportunities">Hackathons</a>
+      <a href="#guides">Guides</a>
+      <a href="#fyp">FYP ideas</a>
+    </nav>
+    <div class="nav-right">
+      <a href="#" class="btn btn-ghost hide-sm">Sign in</a>
+      <a href="#" class="btn btn-outline hide-sm">Post a job</a>
+      <a href="#newsletter" class="btn btn-dark">Get updates</a>
+      <button class="btn btn-ghost menu-btn" aria-label="Menu"><svg class="i i-lg"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="container">
+    <a href="#opportunities" class="eyebrow"><span class="new">New</span> 825 opportunities added this week <svg class="i i-sm"><use href="#i-arrow"/></svg></a>
+    <h1>Your next opportunity.<br><span class="soft">All in one place.</span></h1>
+    <p class="lead">Jobs, internships, scholarships and hackathons, plus final-year project ideas and practical guides, for students and fresh graduates. Free to read, always.</p>
+    <div class="hero-cta">
+      <a href="#opportunities" class="btn btn-dark btn-lg"><svg class="i"><use href="#i-bolt"/></svg>Browse new this week</a>
+      <a href="#guides" class="btn btn-soft btn-lg">Read the guides</a>
+    </div>
+    <p class="hero-meta">No sign-in needed · Every listing links to the official source</p>
+
+    <div class="stats">
+      <div class="stat"><b>1,414</b><span>open listings</span></div>
+      <div class="stat"><b>13</b><span>free guides</span></div>
+      <div class="stat"><b>17</b><span>FYP ideas</span></div>
+      <div class="stat"><b>127</b><span>countries reached</span></div>
+    </div>
+  </div>
+
+  <!-- Product mockup on shader backdrop -->
+  <div class="showcase">
+    <div class="window-frame">
+      <div class="window">
+        <div class="win-bar">
+          <div class="win-dots"><i></i><i></i><i></i></div>
+          <div class="win-tab"><svg class="i i-sm"><use href="#i-search"/></svg>searchon.me / opportunities</div>
+        </div>
+        <div class="win-body">
+          <aside class="win-side">
+            <div class="side-ws"><span class="logo-mark"><svg class="i" style="width:11px;height:11px;stroke-width:2.75"><use href="#i-logo"/></svg></span>SearchOn.me</div>
+            <div class="side-item"><svg class="i i-sm"><use href="#i-search"/></svg>Search</div>
+            <div class="side-item active"><svg class="i i-sm"><use href="#i-bolt"/></svg>New this week<span class="count">825</span></div>
+            <div class="side-label">Opportunities</div>
+            <div class="side-item"><span class="side-ico" style="background:var(--blue-bg);color:var(--blue-fg)"><svg class="i" style="width:12px;height:12px"><use href="#i-brief"/></svg></span>Internships<span class="count">412</span></div>
+            <div class="side-item"><span class="side-ico" style="background:var(--yellow-bg);color:var(--yellow-fg)"><svg class="i" style="width:12px;height:12px"><use href="#i-cap"/></svg></span>Scholarships<span class="count">368</span></div>
+            <div class="side-item"><span class="side-ico" style="background:var(--green-bg);color:var(--green-fg)"><svg class="i" style="width:12px;height:12px"><use href="#i-building"/></svg></span>Jobs<span class="count">301</span></div>
+            <div class="side-item"><span class="side-ico" style="background:var(--pink-bg);color:var(--pink-fg)"><svg class="i" style="width:12px;height:12px"><use href="#i-trophy"/></svg></span>Hackathons<span class="count">94</span></div>
+            <div class="side-label">Resources</div>
+            <div class="side-item"><span class="side-ico" style="background:var(--purple-bg);color:var(--purple-fg)"><svg class="i" style="width:12px;height:12px"><use href="#i-book"/></svg></span>Guides</div>
+            <div class="side-item"><span class="side-ico" style="background:var(--orange-bg);color:var(--orange-fg)"><svg class="i" style="width:12px;height:12px"><use href="#i-bulb"/></svg></span>FYP ideas</div>
+          </aside>
+          <div class="win-main">
+            <div class="page-icon"><svg class="i" style="width:22px;height:22px"><use href="#i-bolt"/></svg></div>
+            <h3>New this week</h3>
+            <p class="desc">Fresh opportunities from official sources, updated daily.</p>
+            <div class="views">
+              <a class="on"><svg class="i i-sm"><use href="#i-table"/></svg>Table</a>
+              <a><svg class="i i-sm"><use href="#i-board"/></svg>Board</a>
+              <a><svg class="i i-sm"><use href="#i-clock"/></svg>Closing soon</a>
+              <span class="spacer"></span>
+              <span class="mini"><span>Filter</span><span>Sort</span><span>United States</span></span>
+            </div>
+            <table class="db">
+              <thead><tr>
+                <th><svg class="i i-sm"><use href="#i-text"/></svg>Name</th>
+                <th><svg class="i i-sm"><use href="#i-list"/></svg>Type</th>
+                <th><svg class="i i-sm"><use href="#i-pin"/></svg>Location</th>
+                <th><svg class="i i-sm"><use href="#i-cal"/></svg>Deadline</th>
+                <th><svg class="i i-sm"><use href="#i-list"/></svg>Perks</th>
+              </tr></thead>
+              <tbody>
+                <tr><td class="name"><span><svg class="i i-sm" style="color:var(--text-3)"><use href="#i-file"/></svg>Fulbright Degree Programs</span></td><td><span class="tag yellow">Scholarship</span></td><td class="muted">United States</td><td class="muted">Rolling</td><td><span class="tag green">Fully funded</span></td></tr>
+                <tr><td class="name"><span><svg class="i i-sm" style="color:var(--text-3)"><use href="#i-file"/></svg>USC ICT REU, Summer 2027</span></td><td><span class="tag blue">Internship</span></td><td class="muted">Los Angeles, CA</td><td class="muted">27 Jan 2027</td><td><span class="tag green">Paid</span></td></tr>
+                <tr><td class="name"><span><svg class="i i-sm" style="color:var(--text-3)"><use href="#i-file"/></svg>WISE Washington Internships</span></td><td><span class="tag blue">Internship</span></td><td class="muted">Washington, DC</td><td class="muted">15 Feb 2027</td><td><span class="tag">Policy</span></td></tr>
+                <tr><td class="name"><span><svg class="i i-sm" style="color:var(--text-3)"><use href="#i-file"/></svg>Intelligent Systems REU</span></td><td><span class="tag blue">Internship</span></td><td class="muted">Salt Lake City, UT</td><td class="muted">See site</td><td><span class="tag green">$7,000</span> <span class="tag">Housing</span></td></tr>
+                <tr><td class="name"><span><svg class="i i-sm" style="color:var(--text-3)"><use href="#i-file"/></svg>NBLK Summer Fellowship 2027</span></td><td><span class="tag purple">Fellowship</span></td><td class="muted">United States</td><td class="muted">See site</td><td><span class="tag green">Paid</span></td></tr>
+                <tr><td class="name"><span><svg class="i i-sm" style="color:var(--text-3)"><use href="#i-file"/></svg>SpartaHack</span></td><td><span class="tag pink">Hackathon</span></td><td class="muted">East Lansing, MI</td><td><span class="tag red">Closing soon</span></td><td><span class="tag">Prizes</span></td></tr>
+                <tr class="new-row"><td colspan="5"><svg class="i i-sm" style="display:inline-block;vertical-align:-2px;margin-right:6px"><use href="#i-plus"/></svg>819 more</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CATEGORIES ============ -->
+<section class="section">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <div class="kicker">Explore</div>
+        <h2 class="h2">What are you looking for?</h2>
+      </div>
+    </div>
+    <div class="cats">
+      <a href="#opportunities" class="cat"><div class="cat-ico" style="background:var(--blue-bg);color:var(--blue-fg)"><svg class="i i-lg"><use href="#i-brief"/></svg></div><b>Internships</b><span>Summer &amp; industrial</span></a>
+      <a href="#opportunities" class="cat"><div class="cat-ico" style="background:var(--yellow-bg);color:var(--yellow-fg)"><svg class="i i-lg"><use href="#i-cap"/></svg></div><b>Scholarships</b><span>MS, PhD &amp; abroad</span></a>
+      <a href="#fyp" class="cat"><div class="cat-ico" style="background:var(--orange-bg);color:var(--orange-fg)"><svg class="i i-lg"><use href="#i-bulb"/></svg></div><b>FYP ideas</b><span>Scoped projects</span></a>
+      <a href="#opportunities" class="cat"><div class="cat-ico" style="background:var(--green-bg);color:var(--green-fg)"><svg class="i i-lg"><use href="#i-building"/></svg></div><b>Jobs</b><span>Fresh-graduate roles</span></a>
+      <a href="#guides" class="cat"><div class="cat-ico" style="background:var(--purple-bg);color:var(--purple-fg)"><svg class="i i-lg"><use href="#i-book"/></svg></div><b>Guides</b><span>CV, thesis &amp; more</span></a>
+      <a href="#opportunities" class="cat"><div class="cat-ico" style="background:var(--pink-bg);color:var(--pink-fg)"><svg class="i i-lg"><use href="#i-trophy"/></svg></div><b>Competitions</b><span>Hackathons &amp; contests</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OPPORTUNITIES ============ -->
+<section class="section" id="opportunities">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <div class="kicker"><span class="tag green"><span class="dot"></span>Open now</span></div>
+        <h2 class="h2">Opportunities</h2>
+        <p class="sec-sub">Internships, scholarships, fellowships and calls for papers, linked straight to the organizer.</p>
+      </div>
+      <a href="#" class="btn btn-outline">See all 1,414 <svg class="i i-sm"><use href="#i-arrow"/></svg></a>
+    </div>
+
+    <div class="toolbar">
+      <button class="chip on">All</button>
+      <button class="chip">Internship</button>
+      <button class="chip">Scholarship</button>
+      <button class="chip">Job</button>
+      <button class="chip">Fellowship</button>
+      <button class="chip">Call for papers</button>
+      <button class="chip">Hackathon</button>
+      <button class="chip">Certification</button>
+      <span class="grow"></span>
+      <span class="select"><svg class="i i-sm"><use href="#i-pin"/></svg>Showing <b>United States</b> first<svg class="i i-sm"><use href="#i-down"/></svg></span>
+    </div>
+
+    <div class="cards">
+      <article class="card">
+        <div class="card-top"><span class="tag yellow">Scholarship</span><span class="tag green">Fully funded</span></div>
+        <h4>Fulbright Degree Programs (Master's and PhD in the USA)</h4>
+        <div class="org">USEFP (Fulbright Pakistan) · United States</div>
+        <p>Fully funded Master's and PhD study in the United States for Pakistani graduates, administered by USEFP.</p>
+        <div class="card-foot"><span class="when"><svg class="i i-sm"><use href="#i-cal"/></svg>Rolling</span><a href="#" class="link">Details <svg class="i i-sm"><use href="#i-arrow"/></svg></a></div>
+      </article>
+      <article class="card">
+        <div class="card-top"><span class="tag blue">Internship</span><span class="right">New</span></div>
+        <h4>USC ICT Research Experience for Undergraduates, Summer 2027</h4>
+        <div class="org">USC Institute for Creative Technologies · Los Angeles, CA · On-site</div>
+        <p>A 10-week paid NSF-funded summer research program in interactive virtual experiences for undergraduates.</p>
+        <div class="card-foot"><span class="when"><svg class="i i-sm"><use href="#i-cal"/></svg>27 Jan 2027</span><a href="#" class="link">Details <svg class="i i-sm"><use href="#i-arrow"/></svg></a></div>
+      </article>
+      <article class="card">
+        <div class="card-top"><span class="tag blue">Internship</span><span class="right">New</span></div>
+        <h4>WISE Washington Internships for Students of Engineering</h4>
+        <div class="org">WISE · Washington, DC · On-site</div>
+        <p>A nine-week summer policy internship in Washington, DC for engineering and computer science students.</p>
+        <div class="card-foot"><span class="when"><svg class="i i-sm"><use href="#i-cal"/></svg>15 Feb 2027</span><a href="#" class="link">Details <svg class="i i-sm"><use href="#i-arrow"/></svg></a></div>
+      </article>
+      <article class="card">
+        <div class="card-top"><span class="tag blue">Internship</span><span class="tag green">Paid</span></div>
+        <h4>Intelligent Systems REU, Summer 2027</h4>
+        <div class="org">University of Utah · Salt Lake City, UT</div>
+        <p>Undergraduate research in intelligent systems with faculty mentorship over the summer.</p>
+        <div class="perks"><span class="tag">$7,000 stipend</span><span class="tag">Free housing</span></div>
+        <div class="card-foot"><span class="when"><svg class="i i-sm"><use href="#i-cal"/></svg>See official site</span><a href="#" class="link">Details <svg class="i i-sm"><use href="#i-arrow"/></svg></a></div>
+      </article>
+      <article class="card">
+        <div class="card-top"><span class="tag blue">Internship</span><span class="tag">Research</span></div>
+        <h4>NSF REU in Materials Science, Summer 2027</h4>
+        <div class="org">University of Pennsylvania · Philadelphia, PA</div>
+        <p>NSF-funded summer research placement in materials science labs for undergraduate students.</p>
+        <div class="card-foot"><span class="when"><svg class="i i-sm"><use href="#i-cal"/></svg>See official site</span><a href="#" class="link">Details <svg class="i i-sm"><use href="#i-arrow"/></svg></a></div>
+      </article>
+      <article class="card">
+        <div class="card-top"><span class="tag purple">Fellowship</span><span class="tag green">Paid</span></div>
+        <h4>NBLK Summer Fellowship 2027</h4>
+        <div class="org">NBLK · United States</div>
+        <p>A paid summer fellowship for students pursuing careers in STEM.</p>
+        <div class="card-foot"><span class="when"><svg class="i i-sm"><use href="#i-cal"/></svg>See official site</span><a href="#" class="link">Details <svg class="i i-sm"><use href="#i-arrow"/></svg></a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CLOSING SOON + REACH ============ -->
+<section class="section">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <div class="kicker">Don't miss these</div>
+        <h2 class="h2">Closing soon</h2>
+      </div>
+    </div>
+    <div class="split">
+      <div class="panel">
+        <div class="panel-head"><b><svg class="i" style="color:var(--red-fg)"><use href="#i-flame"/></svg>Deadlines approaching</b><a href="#" class="link">View all <svg class="i i-sm"><use href="#i-arrow"/></svg></a></div>
+        <a href="#" class="row"><span class="row-ico" style="background:var(--purple-bg);color:var(--purple-fg)"><svg class="i"><use href="#i-cap"/></svg></span><div><div class="ttl">Public Policy New Voices Fellowship</div><div class="sub">Fellowship</div></div><span class="tag red"><svg class="i i-sm"><use href="#i-clock"/></svg>Closing soon</span></a>
+        <a href="#" class="row"><span class="row-ico" style="background:var(--pink-bg);color:var(--pink-fg)"><svg class="i"><use href="#i-trophy"/></svg></span><div><div class="ttl">SpartaHack</div><div class="sub">Hackathon</div></div><span class="tag red"><svg class="i i-sm"><use href="#i-clock"/></svg>Closing soon</span></a>
+        <a href="#" class="row"><span class="row-ico" style="background:var(--blue-bg);color:var(--blue-fg)"><svg class="i"><use href="#i-brief"/></svg></span><div><div class="ttl">AI &amp; Investment Operations Intern</div><div class="sub">Precursor Ventures · Internship</div></div><span class="tag red"><svg class="i i-sm"><use href="#i-clock"/></svg>Closing soon</span></a>
+        <a href="#" class="row"><span class="row-ico" style="background:var(--green-bg);color:var(--green-fg)"><svg class="i"><use href="#i-globe"/></svg></span><div><div class="ttl">Hurford Youth Fellows Program</div><div class="sub">National Endowment for Democracy · Fellowship</div></div><span class="tag red"><svg class="i i-sm"><use href="#i-clock"/></svg>Closing soon</span></a>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><b><svg class="i"><use href="#i-globe"/></svg>Read worldwide</b><span class="tag green"><span class="dot"></span>127 countries</span></div>
+        <div class="reach">
+          <div class="reach-top">
+            <div class="metric"><b>8,805</b><span>page views, all time</span></div>
+            <div class="metric"><b>384</b><span>today</span></div>
+          </div>
+          <div class="bar-row"><span class="c">Pakistan</span><span class="bar"><i style="width:100%"></i></span><span class="n">5,980</span></div>
+          <div class="bar-row"><span class="c">United States</span><span class="bar"><i style="width:10%"></i></span><span class="n">592</span></div>
+          <div class="bar-row"><span class="c">Belgium</span><span class="bar"><i style="width:4.8%"></i></span><span class="n">285</span></div>
+          <div class="bar-row"><span class="c">United Kingdom</span><span class="bar"><i style="width:4.3%"></i></span><span class="n">257</span></div>
+          <div class="bar-row"><span class="c">India</span><span class="bar"><i style="width:1.8%"></i></span><span class="n">107</span></div>
+          <div class="bar-row"><span class="c">Canada</span><span class="bar"><i style="width:1.8%"></i></span><span class="n">106</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GUIDES ============ -->
+<section class="section" id="guides">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <div class="kicker">Learn</div>
+        <h2 class="h2">Guides that actually help</h2>
+        <p class="sec-sub">Short, practical reads on applications, interviews and scholarships, written for Pakistani students.</p>
+      </div>
+      <a href="#" class="btn btn-outline">All 13 guides <svg class="i i-sm"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="guides">
+      <a href="#" class="guide"><div class="cover" style="background:linear-gradient(135deg,#e7f3f8,#cfe6f2)"><span class="gico" style="color:var(--blue-fg)"><svg class="i i-lg"><use href="#i-building"/></svg></span></div><div class="guide-body"><h4>Applying for government jobs in Pakistan</h4><p>NTS, PTS, FPSC and PPSC explained.</p><div class="meta"><span class="tag blue">Jobs</span>6 min read</div></div></a>
+      <a href="#" class="guide"><div class="cover" style="background:linear-gradient(135deg,#fdebec,#f8d6d4)"><span class="gico" style="color:var(--red-fg)"><svg class="i i-lg"><use href="#i-alert"/></svg></span></div><div class="guide-body"><h4>How to spot fake job adverts and scholarship scams</h4><p>Red flags to check before you apply or pay.</p><div class="meta"><span class="tag red">Safety</span>5 min read</div></div></a>
+      <a href="#" class="guide"><div class="cover" style="background:linear-gradient(135deg,#edf3ec,#d6e8d4)"><span class="gico" style="color:var(--green-fg)"><svg class="i i-lg"><use href="#i-cal"/></svg></span></div><div class="guide-body"><h4>Job interview preparation for fresh graduates</h4><p>A 7-day plan you can start today.</p><div class="meta"><span class="tag green">Interviews</span>6 min read</div></div></a>
+      <a href="#" class="guide"><div class="cover" style="background:linear-gradient(135deg,#fbf3db,#f4e3b0)"><span class="gico" style="color:var(--yellow-fg)"><svg class="i i-lg"><use href="#i-cap"/></svg></span></div><div class="guide-body"><h4>Fully funded scholarships abroad for Pakistani students</h4><p>Where to look and how to shortlist.</p><div class="meta"><span class="tag yellow">Scholarships</span>6 min read</div></div></a>
+      <a href="#" class="guide"><div class="cover" style="background:linear-gradient(135deg,#f4f0f7,#e3d8ee)"><span class="gico" style="color:var(--purple-fg)"><svg class="i i-lg"><use href="#i-file"/></svg></span></div><div class="guide-body"><h4>Write a statement of purpose that gets you admitted</h4><p>Structure, tone and common mistakes.</p><div class="meta"><span class="tag purple">Admissions</span>6 min read</div></div></a>
+      <a href="#" class="guide"><div class="cover" style="background:linear-gradient(135deg,#f1f1ef,#e2e1dd)"><span class="gico" style="color:var(--gray-fg)"><svg class="i i-lg"><use href="#i-user"/></svg></span></div><div class="guide-body"><h4>Build a LinkedIn profile that recruiters find</h4><p>Headline, keywords and what to post.</p><div class="meta"><span class="tag">Career</span>5 min read</div></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FYP ============ -->
+<section class="section" id="fyp">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <div class="kicker">Build</div>
+        <h2 class="h2">Final-year project ideas</h2>
+        <p class="sec-sub">Scoped, realistic projects with a field and difficulty level, ready to pitch to your supervisor.</p>
+      </div>
+      <a href="#" class="btn btn-outline">All 17 ideas <svg class="i i-sm"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="table-wrap">
+      <table class="db">
+        <thead><tr>
+          <th><svg class="i i-sm"><use href="#i-text"/></svg>Project</th>
+          <th><svg class="i i-sm"><use href="#i-list"/></svg>Field</th>
+          <th><svg class="i i-sm"><use href="#i-list"/></svg>Level</th>
+          <th></th>
+        </tr></thead>
+        <tbody>
+          <tr><td class="name"><span><svg class="i i-sm" style="color:var(--orange-fg)"><use href="#i-bulb"/></svg>Climate-responsive housing design for hot, dry Multan</span></td><td><span class="tag brown">Architecture &amp; Design</span></td><td><span class="tag yellow">Intermediate</span></td><td><a href="#" class="link">Open <svg class="i i-sm"><use href="#i-arrow"/></svg></a></td></tr>
+          <tr><td class="name"><span><svg class="i i-sm" style="color:var(--orange-fg)"><use href="#i-bulb"/></svg>Shelf-life extension of mango pulp with natural preservatives</span></td><td><span class="tag green">Natural Sciences</span></td><td><span class="tag blue">Beginner</span></td><td><a href="#" class="link">Open <svg class="i i-sm"><use href="#i-arrow"/></svg></a></td></tr>
+          <tr><td class="name"><span><svg class="i i-sm" style="color:var(--orange-fg)"><use href="#i-bulb"/></svg>Fault detection in solar PV arrays using machine learning</span></td><td><span class="tag purple">Electrical Engineering</span></td><td><span class="tag red">Advanced</span></td><td><a href="#" class="link">Open <svg class="i i-sm"><use href="#i-arrow"/></svg></a></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="trust" style="margin-top:72px">
+      <div><b><svg class="i"><use href="#i-unlock"/></svg>Free to read</b><p>Listings, guides and project ideas are free. No paywalls, ever.</p></div>
+      <div><b><svg class="i"><use href="#i-link"/></svg>Official sources</b><p>Every listing links directly to the organizer's own website.</p></div>
+      <div><b><svg class="i"><use href="#i-shield"/></svg>No sign-in needed</b><p>Browse everything without an account. Sign up only if you want to post.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NEWSLETTER ============ -->
+<section class="section" id="newsletter">
+  <div class="container">
+    <div class="cta-band">
+      <div class="news">
+        <div>
+          <div class="kicker"><svg class="i i-sm"><use href="#i-mail"/></svg>Weekly digest</div>
+          <h2 class="h2">Get "New this week" in your inbox.</h2>
+          <p class="sec-sub">One email a week with the best new opportunities. Pick only the topics you care about.</p>
+          <ul class="news-points">
+            <li><svg class="i i-sm"><use href="#i-check"/></svg>Once a week, never more</li>
+            <li><svg class="i i-sm"><use href="#i-check"/></svg>Unsubscribe in one click</li>
+          </ul>
+        </div>
+        <form class="form" onsubmit="return false">
+          <div class="checks">
+            <label class="check"><input type="checkbox" checked> Internships &amp; jobs</label>
+            <label class="check"><input type="checkbox" checked> Scholarships &amp; MS/PhD</label>
+            <label class="check"><input type="checkbox"> Calls for papers</label>
+            <label class="check"><input type="checkbox"> Kits, templates &amp; courses</label>
+          </div>
+          <div class="inputs">
+            <input class="input" type="text" placeholder="Name (optional)">
+            <input class="input" type="email" placeholder="you@email.com">
+          </div>
+          <button class="btn btn-dark btn-lg" style="width:100%;justify-content:center;margin-top:10px">Subscribe</button>
+          <small>By subscribing you agree to receive a weekly email. We never share your address.</small>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <a href="#" class="logo"><span class="logo-mark"><svg class="i i-sm" style="stroke-width:2.5"><use href="#i-logo"/></svg></span><span>SearchOn<span class="muted">.me</span></span></a>
+        <p>A free hub for students and fresh graduates to find jobs, internships, scholarships, hackathons and guides.</p>
+      </div>
+      <div>
+        <h5>Opportunities</h5>
+        <ul><li><a href="#">New this week</a></li><li><a href="#">Jobs</a></li><li><a href="#">Internships</a></li><li><a href="#">Scholarships</a></li><li><a href="#">Hackathons</a></li><li><a href="#">Fellowships &amp; exchanges</a></li><li><a href="#">Calls for papers</a></li><li><a href="#">Certifications</a></li></ul>
+      </div>
+      <div>
+        <h5>Resources</h5>
+        <ul><li><a href="#">Guides</a></li><li><a href="#">Final-year project ideas</a></li><li><a href="#">Explore everything</a></li></ul>
+      </div>
+      <div>
+        <h5>SearchOn.me</h5>
+        <ul><li><a href="#">Post a job</a></li><li><a href="#">Sign in / Sign up</a></li><li><a href="#">About</a></li><li><a href="#">Contact us</a></li><li><a href="#">Privacy policy</a></li><li><a href="#">Terms of use</a></li></ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 SearchOn.me</span>
+      <span>IP geolocation by DB-IP</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Nav border on scroll + chip toggle (preview only)
+  const nav = document.getElementById('nav');
+  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 8), { passive: true });
+  document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => {
+    document.querySelectorAll('.chip').forEach(x => x.classList.remove('on'));
+    c.classList.add('on');
+  }));
+</script>
+</body>
+</html>

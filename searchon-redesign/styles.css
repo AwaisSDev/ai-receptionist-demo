@@ -44,8 +44,8 @@ img, svg { display: block; }
 button, input, select { font: inherit; color: inherit; }
 
 .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-.section { padding: 88px 0; }
-.section + .section { padding-top: 24px; }
+.section { padding: 72px 0; }
+.section + .section { padding-top: 16px; }
 
 /* ---------- Buttons ---------- */
 .btn {
@@ -361,3 +361,49 @@ button, input, select { font: inherit; color: inherit; }
   .foot-grid { grid-template-columns: 1fr 1fr; }
   .foot-grid > div:first-child { grid-column: 1 / -1; }
 }
+
+/* ---------- Icons ---------- */
+.i { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.i-sm { width: 14px; height: 14px; }
+.i-lg { width: 18px; height: 18px; }
+
+/* ---------- X-post inspired hero details ---------- */
+.eyebrow .new { background: var(--text); color: #fff; border-radius: 999px; padding: 2px 8px; font-size: 11.5px; font-weight: 600; }
+.hero h1 { max-width: 760px; }
+
+/* "Arctic wave" shader backdrop behind the product window */
+.window-frame {
+  position: relative; overflow: hidden; isolation: isolate;
+  background: #0b2a5b;
+}
+.window-frame::before {
+  content: ""; position: absolute; inset: -20%; z-index: -1;
+  background:
+    radial-gradient(40% 50% at 20% 30%, #5fb4ff 0%, transparent 60%),
+    radial-gradient(35% 45% at 80% 25%, #c7e6ff 0%, transparent 60%),
+    radial-gradient(45% 55% at 65% 85%, #1a63d6 0%, transparent 60%),
+    radial-gradient(40% 40% at 10% 90%, #0d3f8f 0%, transparent 60%),
+    repeating-linear-gradient(115deg, rgba(255,255,255,.0) 0 38px, rgba(255,255,255,.22) 46px, rgba(255,255,255,0) 60px),
+    linear-gradient(120deg, #0a2350, #1b5fc4 45%, #7cc3ff 70%, #0e3a86);
+  filter: blur(22px) saturate(115%);
+  transform: rotate(-4deg);
+}
+
+/* Newsletter as the "CTA" reference: vivid band, dark card */
+.cta-band { border-radius: 20px; padding: 56px 24px; position: relative; overflow: hidden; isolation: isolate; background: #1660e8; }
+.cta-band::before {
+  content: ""; position: absolute; inset: -20%; z-index: -1;
+  background:
+    radial-gradient(40% 50% at 15% 80%, #ff9d7a 0%, transparent 60%),
+    radial-gradient(40% 50% at 85% 20%, #9fd2ff 0%, transparent 60%),
+    radial-gradient(50% 60% at 50% 50%, #2a73f0 0%, transparent 70%),
+    #1660e8;
+  filter: blur(30px);
+}
+.cta-band .news { background: #0f1b33; color: #fff; max-width: 980px; margin: 0 auto; box-shadow: 0 30px 80px rgba(5, 20, 60, .35); }
+.cta-band .news .kicker { color: #8ea3c7; }
+.cta-band .news .sec-sub { color: #b4c2dc; }
+.cta-band .form { color: var(--text); }
+.news-points { list-style: none; margin-top: 20px; display: grid; gap: 8px; font-size: 14px; color: #cdd7ea; }
+.news-points li { display: flex; gap: 8px; align-items: center; }
+@media (max-width: 720px) { .cta-band { padding: 16px; border-radius: 16px; } }
