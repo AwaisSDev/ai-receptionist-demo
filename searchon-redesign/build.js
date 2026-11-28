@@ -2,7 +2,7 @@
 const fs = require('fs'), path = require('path');
 const dir = __dirname;
 const src = fs.readFileSync(path.join(dir, 'src.html'), 'utf8');
-const data = fs.readFileSync(path.join(dir, 'data.js'), 'utf8');
+const data = fs.readFileSync(path.join(dir, 'data.js'), 'utf8') + fs.readFileSync(path.join(dir, 'logos.js'), 'utf8');
 const frag = src.replace('/*__DATA__*/', data);
 fs.writeFileSync(path.join(dir, 'index.html'), frag);
 const cut = frag.indexOf('<svg width="0"');
