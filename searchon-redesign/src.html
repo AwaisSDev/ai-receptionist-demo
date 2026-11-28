@@ -2,268 +2,338 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap">
 <style>
-/* Layout: listings-first. Left-aligned hero with search beside a real "closing this week" list; plain ruled lists below.
-   One accent (deep green), ink for everything else, red only for deadlines. Mono for dates and counts. */
+/* Layout: centered hero with a two-part search (Wellfound), a "hiring now" strip, then a real board:
+   type tabs on top, filters in a left rail (TrueUp), compact rows with Save/Apply (Wellfound/YC).
+   Notion-like surface: white, ink, hairline borders, small radii. Serif only for headings. */
 :root {
   --bg: #ffffff;
-  --ink: #141414;
-  --muted: #5f5f5c;
-  --faint: #9a9a96;
-  --line: #e6e5e1;
-  --hover: #f6f6f3;
-  --accent: #0e6b3c;
-  --red: #c4311f;
-  --btn: #141414;
+  --panel: #f7f7f5;
+  --hover: #f3f3f1;
+  --line: #e8e7e4;
+  --line-2: #d9d8d4;
+  --ink: #191918;
+  --muted: #64635f;
+  --faint: #9b9a96;
+  --link: #1f6fd1;
+  --btn: #191918;
   --btn-ink: #ffffff;
-  --sans: 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --green: #1d7a46; --green-bg: #e6f3eb;
+  --red: #c4372a;   --red-bg: #fcebe9;
+  --shadow: 0 1px 2px rgba(25,25,24,.05), 0 6px 20px rgba(25,25,24,.06);
+  --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #111110; --ink: #ededea; --muted: #a3a39e; --faint: #6e6e6a; --line: #262624; --hover: #1a1a19;
-    --accent: #5fc48c; --red: #ff7a66; --btn: #ededea; --btn-ink: #111110; color-scheme: dark;
+    --bg: #131312; --panel: #1b1b1a; --hover: #202020; --line: #2a2a28; --line-2: #3a3a37;
+    --ink: #ededeb; --muted: #a6a5a0; --faint: #72716d; --link: #6fa8ff; --btn: #ededeb; --btn-ink: #131312;
+    --green: #6fd39b; --green-bg: #17301f; --red: #ff8a7d; --red-bg: #3a1a17;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 6px 20px rgba(0,0,0,.35); color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #111110; --ink: #ededea; --muted: #a3a39e; --faint: #6e6e6a; --line: #262624; --hover: #1a1a19;
-  --accent: #5fc48c; --red: #ff7a66; --btn: #ededea; --btn-ink: #111110; color-scheme: dark;
+  --bg: #131312; --panel: #1b1b1a; --hover: #202020; --line: #2a2a28; --line-2: #3a3a37;
+  --ink: #ededeb; --muted: #a6a5a0; --faint: #72716d; --link: #6fa8ff; --btn: #ededeb; --btn-ink: #131312;
+  --green: #6fd39b; --green-bg: #17301f; --red: #ff8a7d; --red-bg: #3a1a17;
+  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 6px 20px rgba(0,0,0,.35); color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14.5px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-decoration: none; }
-button, input { font: inherit; color: inherit; }
-h1, h2 { margin: 0; font-weight: 700; letter-spacing: -0.025em; text-wrap: balance; }
+button, input, select { font: inherit; color: inherit; }
+h1, h2 { font-family: var(--serif); font-weight: 500; letter-spacing: -0.015em; margin: 0; text-wrap: balance; }
 p { margin: 0; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
-.mono { font-family: var(--mono); font-size: 12.5px; letter-spacing: 0; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 6px; }
+.i { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.wrap { max-width: 1160px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 7px; font-size: 13.5px; font-weight: 500; border: 1px solid var(--line-2); background: var(--bg); cursor: pointer; white-space: nowrap; transition: background .12s; }
+.btn:hover { background: var(--hover); }
+.btn-dark { background: var(--btn); color: var(--btn-ink); border-color: var(--btn); }
+.btn-dark:hover { background: var(--btn); opacity: .86; }
 
 /* Nav */
-.nav { display: flex; align-items: center; gap: 32px; height: 64px; border-bottom: 1px solid var(--line); }
-.logo { font-weight: 800; font-size: 19px; letter-spacing: -0.04em; }
-.logo span { color: var(--accent); }
-.links { display: flex; gap: 24px; font-size: 14.5px; color: var(--muted); }
-.links a:hover { color: var(--ink); }
-.acts { margin-left: auto; display: flex; gap: 18px; align-items: center; font-size: 14.5px; }
-.acts .plain { color: var(--muted); }
-.acts .plain:hover { color: var(--ink); }
-.btn { display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 6px; background: var(--btn); color: var(--btn-ink); font-size: 14px; font-weight: 600; border: 0; cursor: pointer; white-space: nowrap; }
-.btn:hover { opacity: .85; }
+.nav { display: flex; align-items: center; height: 60px; gap: 26px; }
+.logo { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 15.5px; letter-spacing: -.01em; }
+.mark { width: 26px; height: 26px; border: 1.6px solid var(--ink); border-radius: 6px; display: grid; place-items: center; font: 600 17px/1 var(--serif); box-shadow: 2px 2px 0 var(--ink); background: var(--bg); }
+.links { display: flex; gap: 4px; }
+.links a { padding: 6px 10px; border-radius: 6px; color: var(--muted); font-size: 14px; }
+.links a:hover { background: var(--hover); color: var(--ink); }
+.nav-r { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+.saved-link { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 14px; padding: 6px 8px; border-radius: 6px; cursor: pointer; border: 0; background: none; }
+.saved-link:hover { background: var(--hover); color: var(--ink); }
+.saved-link b { font-weight: 600; color: var(--ink); font-size: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 0 6px; }
 
 /* Hero */
-.hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 64px; padding-block: 64px 72px; border-bottom: 1px solid var(--line); align-items: start; }
-.stamp { color: var(--muted); display: flex; gap: 10px; align-items: center; }
-.stamp::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
-.hero h1 { font-size: clamp(36px, 5vw, 56px); line-height: 1.04; margin-top: 20px; letter-spacing: -0.035em; }
-.hero .sub { color: var(--muted); font-size: 17px; margin-top: 18px; max-width: 470px; }
-.search { display: flex; margin-top: 32px; max-width: 520px; border: 1.5px solid var(--ink); border-radius: 8px; overflow: hidden; }
-.search input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; padding: 0 16px; height: 52px; font-size: 16px; }
+.hero { text-align: center; padding-block: 56px 36px; }
+.pill { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 3px 11px 3px 4px; }
+.pill b { background: var(--ink); color: var(--bg); font-weight: 500; font-size: 11px; border-radius: 999px; padding: 1px 8px; }
+.hero h1 { font-size: clamp(36px, 5.6vw, 60px); line-height: 1.05; margin-top: 18px; }
+.hero .sub { color: var(--muted); font-size: 16px; margin: 14px auto 0; max-width: 520px; }
+.search { display: flex; align-items: center; max-width: 640px; margin: 28px auto 0; border: 1px solid var(--line-2); border-radius: 12px; background: var(--bg); box-shadow: var(--shadow); padding: 5px; }
+.search label { display: flex; align-items: center; gap: 9px; padding: 0 12px; min-width: 0; }
+.search .what { flex: 1.6; }
+.search .type { flex: 1; border-left: 1px solid var(--line); }
+.search .i { color: var(--faint); }
+.search input, .search select { border: 0; outline: none; background: transparent; width: 100%; height: 42px; font-size: 14.5px; min-width: 0; }
+.search select { cursor: pointer; appearance: none; color: var(--ink); }
 .search input::placeholder { color: var(--faint); }
-.search button { border: 0; background: var(--btn); color: var(--btn-ink); padding: 0 22px; font-weight: 600; font-size: 15px; cursor: pointer; }
-.browse { margin-top: 18px; font-size: 14.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 16px; }
-.browse a { color: var(--ink); border-bottom: 1px solid var(--line); }
-.browse a:hover { border-color: var(--ink); }
+.search .btn-dark { height: 42px; padding: 0 20px; border-radius: 8px; font-size: 14.5px; }
+.suggest { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-top: 14px; font-size: 13px; color: var(--faint); align-items: center; }
+.sg { height: 28px; padding: 0 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--muted); font-size: 13px; cursor: pointer; white-space: nowrap; }
+.sg:hover { border-color: var(--line-2); color: var(--ink); }
 
-.closing h2 { font-size: 15px; letter-spacing: 0; font-weight: 600; display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 12px; border-bottom: 1.5px solid var(--ink); }
-.closing h2 a { font-weight: 400; font-size: 14px; color: var(--muted); }
-.crow { display: grid; grid-template-columns: 64px 1fr auto; gap: 14px; align-items: baseline; padding: 13px 0; border-bottom: 1px solid var(--line); }
-.crow:hover .ct { text-decoration: underline; text-underline-offset: 3px; }
-.crow .date { color: var(--muted); text-transform: uppercase; }
-.crow .ct { font-weight: 500; font-size: 15px; line-height: 1.35; }
-.crow small { display: block; color: var(--faint); font-size: 13px; margin-top: 2px; }
-.crow .left { color: var(--red); white-space: nowrap; }
+/* Hiring now strip */
+.hiring { border-block: 1px solid var(--line); background: var(--panel); }
+.hiring .wrap { display: flex; align-items: center; gap: 10px; height: 64px; overflow-x: auto; scrollbar-width: none; }
+.hiring .wrap::-webkit-scrollbar { display: none; }
+.hiring .lbl { font-size: 12.5px; color: var(--faint); white-space: nowrap; margin-right: 6px; }
+.co { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px 0 6px; border: 1px solid var(--line); border-radius: 9px; background: var(--bg); white-space: nowrap; cursor: pointer; font-size: 13.5px; font-weight: 500; }
+.co:hover { border-color: var(--line-2); }
+.co small { color: var(--faint); font-weight: 400; font-size: 12.5px; }
+.mono-mk { width: 26px; height: 26px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel); display: grid; place-items: center; font: 600 14px/1 var(--serif); color: var(--ink); flex: none; }
 
-/* Sections */
-section.s { padding-block: 72px; border-bottom: 1px solid var(--line); }
-.s-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
-.s-head h2 { font-size: clamp(26px, 3vw, 32px); }
-.s-head a { font-size: 14.5px; color: var(--accent); font-weight: 500; white-space: nowrap; }
-.s-head a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.s-sub { color: var(--muted); margin-top: 6px; font-size: 15px; }
+/* Board */
+.board { display: grid; grid-template-columns: 220px 1fr; gap: 36px; padding-block: 36px 24px; align-items: start; }
+.rail { position: sticky; top: 16px; font-size: 13.5px; }
+.rail h3 { font-size: 12px; font-weight: 600; color: var(--faint); margin: 0 0 8px; text-transform: uppercase; letter-spacing: .05em; }
+.rail .grp { padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid var(--line); }
+.rail .grp:last-of-type { border-bottom: 0; }
+.opt { display: flex; align-items: center; gap: 9px; padding: 4px 0; cursor: pointer; color: var(--muted); }
+.opt:hover { color: var(--ink); }
+.opt input { accent-color: var(--ink); width: 14px; height: 14px; margin: 0; }
+.opt span { flex: 1; }
+.opt small { color: var(--faint); font-size: 12px; font-variant-numeric: tabular-nums; }
+.clear { border: 0; background: none; padding: 0; color: var(--link); cursor: pointer; font-size: 13px; }
+.rail-search { display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 8px; padding: 0 10px; height: 34px; margin-bottom: 16px; background: var(--bg); }
+.rail-search:focus-within { border-color: var(--line-2); }
+.rail-search input { border: 0; outline: none; background: transparent; width: 100%; font-size: 13.5px; min-width: 0; }
+.rail-search .i { color: var(--faint); }
 
-.bar { display: flex; align-items: end; gap: 20px; margin-top: 28px; border-bottom: 1.5px solid var(--ink); }
-.tabs { display: flex; gap: 26px; overflow-x: auto; scrollbar-width: none; }
+.results { min-width: 0; }
+.tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
 .tabs::-webkit-scrollbar { display: none; }
-.tab { position: relative; padding: 0 0 12px; border: 0; background: none; color: var(--muted); font-size: 15px; font-weight: 500; cursor: pointer; white-space: nowrap; }
-.tab:hover { color: var(--ink); }
-.tab .n { font-family: var(--mono); font-size: 12px; color: var(--faint); margin-left: 4px; }
-.tab[aria-selected="true"] { color: var(--ink); font-weight: 600; }
-.tab[aria-selected="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1.5px; height: 3px; background: var(--accent); }
-.find { margin-left: auto; margin-bottom: 8px; display: flex; align-items: center; border-bottom: 1px solid var(--line); width: 220px; }
-.find:focus-within { border-color: var(--ink); }
-.find input { border: 0; outline: none; background: transparent; width: 100%; padding: 6px 0; font-size: 14.5px; }
-.find input::placeholder { color: var(--faint); }
+.tab { height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--muted); font-size: 13.5px; font-weight: 500; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+.tab:hover { border-color: var(--line-2); color: var(--ink); }
+.tab small { color: var(--faint); font-size: 12px; font-variant-numeric: tabular-nums; }
+.tab[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.tab[aria-selected="true"] small { color: var(--bg); opacity: .65; }
+.res-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 18px 0 8px; font-size: 13px; color: var(--muted); }
+.res-head select { border: 1px solid var(--line); border-radius: 7px; background: var(--bg); height: 30px; padding: 0 8px; font-size: 13px; cursor: pointer; }
+.filters-btn { display: none; }
 
-.row { display: grid; grid-template-columns: 1fr auto; gap: 6px 24px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--line); }
-.row:hover { background: linear-gradient(90deg, var(--hover), var(--hover)) no-repeat; background-size: calc(100% + 24px) 100%; background-position: -12px 0; }
-.row:hover .t b { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
-.row .t b { font-weight: 500; font-size: 16px; line-height: 1.35; }
-.row .t small { display: block; color: var(--muted); font-size: 14px; margin-top: 3px; }
-.row .side { text-align: right; color: var(--muted); white-space: nowrap; display: flex; gap: 18px; justify-content: flex-end; }
-.row .pay { color: var(--ink); }
-.orow { grid-template-columns: 72px 1fr auto; }
-.orow .date { color: var(--muted); text-transform: uppercase; }
-.orow .left { color: var(--red); }
-.more { margin-top: 20px; border: 0; background: none; padding: 0; font-size: 14.5px; font-weight: 500; color: var(--accent); cursor: pointer; }
-.more:hover { text-decoration: underline; text-underline-offset: 3px; }
-.empty { padding: 28px 0; color: var(--muted); border-bottom: 1px solid var(--line); }
+.list { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.job { display: grid; grid-template-columns: 40px 1fr auto; gap: 14px; align-items: center; padding: 14px 16px; border-bottom: 1px solid var(--line); transition: background .12s; }
+.job:last-child { border-bottom: 0; }
+.job:hover { background: var(--hover); }
+.job .mono-mk { width: 40px; height: 40px; border-radius: 9px; font-size: 18px; }
+.jb { min-width: 0; }
+.ttl { font-weight: 600; font-size: 15px; line-height: 1.35; display: inline; }
+.ttl:hover { text-decoration: underline; text-underline-offset: 2px; }
+.meta { color: var(--muted); font-size: 13px; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.meta .sep { color: var(--faint); margin: 0 5px; }
+.meta .pay { color: var(--ink); }
+.meta .mb { white-space: nowrap; }
+.badges { display: flex; gap: 6px; margin-top: 7px; flex-wrap: wrap; }
+.b { height: 20px; padding: 0 7px; border-radius: 5px; font-size: 11.5px; font-weight: 500; display: inline-flex; align-items: center; background: var(--panel); border: 1px solid var(--line); color: var(--muted); }
+.b.new { background: var(--green-bg); border-color: transparent; color: var(--green); }
+.b.due { background: var(--red-bg); border-color: transparent; color: var(--red); }
+.acts { display: flex; gap: 6px; }
+.save { width: 32px; padding: 0; }
+.save svg { width: 15px; height: 15px; }
+.save[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.save[aria-pressed="true"] svg { fill: currentColor; }
+.empty { padding: 36px 16px; text-align: center; color: var(--muted); }
+.empty b { display: block; color: var(--ink); font-size: 15px; margin-bottom: 4px; }
+.more { display: flex; justify-content: center; margin-top: 16px; }
 
-/* Learn */
-.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
-.cols h3 { margin: 0 0 4px; font-size: 13px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; padding-bottom: 12px; border-bottom: 1.5px solid var(--ink); }
-.lrow { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
-.lrow:hover b { text-decoration: underline; text-underline-offset: 3px; }
-.lrow b { font-weight: 500; font-size: 15.5px; }
-.lrow span { color: var(--faint); white-space: nowrap; }
+/* Notion-style grids */
+section.s { padding-block: 56px 0; }
+.s-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 18px; }
+.s-head h2 { font-size: clamp(26px, 3vw, 32px); }
+.s-head a { color: var(--link); font-size: 13.5px; white-space: nowrap; }
+.s-head a:hover { text-decoration: underline; }
+.grid-lbl { font-size: 14px; font-weight: 600; margin: 22px 0 10px; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.card { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; transition: background .12s, border-color .12s; min-width: 0; }
+.card:hover { background: var(--hover); border-color: var(--line-2); }
+.card b { display: block; font-weight: 600; font-size: 13.5px; line-height: 1.35; }
+.card small { display: block; color: var(--faint); font-size: 12.5px; margin-top: 3px; }
 
-/* Newsletter */
-.news { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: end; padding-block: 72px; border-bottom: 1px solid var(--line); }
-.news h2 { font-size: clamp(26px, 3vw, 32px); }
-.news p { color: var(--muted); margin-top: 8px; font-size: 15px; }
-.news form { display: flex; border: 1.5px solid var(--ink); border-radius: 8px; overflow: hidden; }
-.news input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; padding: 0 16px; height: 50px; font-size: 15px; }
-.news button { border: 0; background: var(--btn); color: var(--btn-ink); padding: 0 20px; font-weight: 600; cursor: pointer; }
-.note { grid-column: 2; color: var(--muted); font-size: 13.5px; margin-top: -36px; min-height: 1.2em; }
-
-/* Footer */
-footer { padding-block: 48px 32px; font-size: 14.5px; }
-.f-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 32px; }
-.f-grid p { color: var(--muted); margin-top: 10px; max-width: 280px; font-size: 14px; }
-.f-grid h4 { margin: 0 0 12px; font-size: 13px; font-weight: 600; color: var(--faint); }
-.f-grid ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+/* CTA (X-post) + footer */
+.cta { margin-top: 64px; border-radius: 16px; background: #191918; color: #ededeb; padding: 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; border: 1px solid var(--line); }
+.cta > * { min-width: 0; }
+.cta h2 { font-size: clamp(24px, 3vw, 30px); }
+.cta p { color: #a6a5a0; margin-top: 6px; }
+.cta form { display: flex; gap: 6px; background: #252524; border: 1px solid #353533; border-radius: 10px; padding: 5px; }
+.cta input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; color: #ededeb; padding: 0 10px; font-size: 14px; }
+.cta input::placeholder { color: #72716d; }
+.cta .btn { background: #ededeb; color: #191918; border-color: #ededeb; height: 36px; }
+.note { grid-column: 2; font-size: 12.5px; color: #a6a5a0; margin-top: -18px; min-height: 1.2em; }
+footer { margin-top: 56px; border-top: 1px solid var(--line); padding-block: 36px 28px; font-size: 13.5px; }
+.f-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 24px; }
+.f-grid p { color: var(--muted); margin-top: 10px; max-width: 280px; }
+.f-grid h4 { margin: 0 0 10px; font-size: 12.5px; font-weight: 600; color: var(--faint); }
+.f-grid ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
 .f-grid li a { color: var(--muted); }
 .f-grid li a:hover { color: var(--ink); }
-.legal { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 40px; color: var(--faint); }
+.legal { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 32px; color: var(--faint); font-size: 12.5px; }
 
 /* Mobile */
-@media (max-width: 860px) {
-  .links, .acts .plain { display: none; }
-  .hero { grid-template-columns: 1fr; gap: 44px; padding-block: 40px 48px; }
-  .closing .crow:nth-child(n+4) { display: none; }
-  .crow { grid-template-columns: 56px 1fr; }
-  .crow .left { grid-column: 2; }
-  .crow .left:empty { display: none; }
-  section.s, .news { padding-block: 52px; }
-  .bar { flex-direction: column; align-items: stretch; gap: 14px; border-bottom: 0; }
-  .tabs { border-bottom: 1.5px solid var(--ink); gap: 22px; }
-  .find { margin: 0; width: auto; }
-  .row { grid-template-columns: 1fr; }
-  .row .side { justify-content: flex-start; text-align: left; gap: 14px; }
-  .orow { grid-template-columns: 58px 1fr; }
-  .orow .left { grid-column: 2; }
-  .cols, .news { grid-template-columns: 1fr; gap: 36px; }
-  .note { grid-column: 1; margin-top: -24px; }
+@media (max-width: 900px) {
+  .links { display: none; }
+  .board { grid-template-columns: 1fr; gap: 0; padding-top: 24px; }
+  .rail { position: static; display: none; border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  .rail.open { display: block; }
+  .filters-btn { display: inline-flex; }
+  .grid { grid-template-columns: 1fr 1fr; }
+  .cta { grid-template-columns: 1fr; padding: 24px 20px; }
+  .note { grid-column: 1; margin-top: -14px; }
   .f-grid { grid-template-columns: 1fr 1fr; }
   .f-grid > div:first-child { grid-column: 1 / -1; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (max-width: 600px) {
+  .nav-r .hide-sm { display: none; }
+  .hero { padding-block: 36px 28px; }
+  .hero .sub { font-size: 15px; }
+  .search { flex-direction: column; align-items: stretch; padding: 4px; }
+  .search .type { border-left: 0; border-top: 1px solid var(--line); }
+  .search .btn-dark { margin-top: 4px; }
+  .suggest { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; margin-inline: -20px; padding-inline: 20px; }
+  .suggest::-webkit-scrollbar { display: none; }
+  .suggest .lbl { display: none; }
+  .tabs { margin-inline: -20px; padding-inline: 20px; }
+  .job { grid-template-columns: 34px 1fr 30px; gap: 12px; padding: 12px 14px; align-items: start; }
+  .job .mono-mk { width: 34px; height: 34px; font-size: 16px; }
+  .ttl { font-size: 14.5px; }
+  .meta { white-space: normal; font-size: 12.5px; }
+  .badges { margin-top: 6px; }
+  .acts .apply { display: none; }
+  .save { width: 30px; height: 30px; }
+  .grid { grid-template-columns: 1fr; gap: 8px; }
+  .grid .card:nth-child(n+5) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 </style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-bm" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+</svg>
 
 <div class="wrap">
   <nav class="nav" aria-label="Main">
-    <a href="#top" class="logo" id="top">SearchOn<span>.me</span></a>
+    <a href="#top" class="logo" id="top"><span class="mark">S</span>SearchOn.me</a>
     <div class="links">
-      <a href="#jobs">Jobs</a>
-      <a href="#new" data-go="Internship">Internships</a>
-      <a href="#new" data-go="Scholarship">Scholarships</a>
-      <a href="#learn">Guides</a>
+      <a href="#board" data-type="Job">Jobs</a>
+      <a href="#board" data-type="Internship">Internships</a>
+      <a href="#board" data-type="Scholarship">Scholarships</a>
+      <a href="#guides">Guides</a>
+      <a href="#fyp">FYP ideas</a>
     </div>
-    <div class="acts">
-      <a href="https://searchon.me/sign-in" class="plain">Sign in</a>
-      <a href="https://searchon.me/post-a-listing?type=job" class="btn">Post a job</a>
+    <div class="nav-r">
+      <button class="saved-link" id="savedLink"><svg class="i"><use href="#i-bm"/></svg><span class="hide-sm">Saved</span><b id="savedCount">0</b></button>
+      <a href="https://searchon.me/sign-in" class="btn hide-sm">Sign in</a>
+      <a href="https://searchon.me/post-a-listing?type=job" class="btn btn-dark">Post a job</a>
     </div>
   </nav>
 
   <header class="hero">
-    <div>
-      <p class="stamp mono">Updated 28 Nov 2026 · 825 added this week</p>
-      <h1>Jobs, internships and scholarships for students and fresh graduates.</h1>
-      <p class="sub">1,414 open listings, each linked to the official source. Free to read, no account needed.</p>
-      <form class="search" id="heroSearch" role="search">
-        <input id="q" type="search" placeholder="Software engineer, REU, fully funded…" autocomplete="off" aria-label="Search listings">
-        <button type="submit">Search</button>
-      </form>
-      <p class="browse">Browse
-        <a href="#jobs" data-go="job">Jobs</a>
-        <a href="#new" data-go="Internship">Internships</a>
-        <a href="#new" data-go="Scholarship">Scholarships</a>
-        <a href="#new" data-go="Fellowship">Fellowships</a>
-        <a href="#new" data-go="Hackathon">Hackathons</a>
-        <a href="#learn">Guides</a>
-      </p>
+    <a href="#board" class="pill"><b>New</b>825 opportunities added this week</a>
+    <h1>Find your next job,<br>internship or scholarship</h1>
+    <p class="sub">1,414 open listings for students and fresh graduates, each linked to the official source. Free, no account needed.</p>
+    <form class="search" id="heroSearch" role="search">
+      <label class="what"><svg class="i"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Role, company or keyword" autocomplete="off" aria-label="Keyword"></label>
+      <label class="type"><select id="qType" aria-label="Type">
+        <option value="All">All types</option><option value="Job">Jobs</option><option value="Internship">Internships</option>
+        <option value="Scholarship">Scholarships</option><option value="Fellowship">Fellowships</option><option value="Hackathon">Hackathons</option>
+      </select><svg class="i"><use href="#i-down"/></svg></label>
+      <button class="btn btn-dark" type="submit">Search</button>
+    </form>
+    <div class="suggest">
+      <span class="lbl">Try</span>
+      <button class="sg" data-sg="paidIntern">Paid internships</button>
+      <button class="sg" data-sg="funded">Fully funded</button>
+      <button class="sg" data-sg="software">Software jobs</button>
+      <button class="sg" data-sg="remote">Remote</button>
+      <button class="sg" data-sg="closing">Closing this week</button>
     </div>
-    <aside class="closing" aria-label="Closing soon">
-      <h2>Closing soon <a href="#new" data-go="All">All deadlines</a></h2>
-      <div id="closing"></div>
-    </aside>
   </header>
 </div>
 
+<div class="hiring" aria-label="Companies hiring now">
+  <div class="wrap" id="hiring"><span class="lbl">Hiring now</span></div>
+</div>
+
 <main class="wrap">
-  <section class="s" id="jobs">
-    <div class="s-head"><h2>Latest jobs</h2><a href="https://searchon.me/jobs">All jobs →</a></div>
-    <p class="s-sub">The 20 most recent roles for new graduates.</p>
-    <div class="bar">
-      <div class="tabs" id="jobF" role="tablist" aria-label="Job field"></div>
-      <label class="find" for="jq"><input id="jq" type="search" placeholder="Filter by title or company" autocomplete="off"></label>
-    </div>
-    <div id="jobList"></div>
-    <button class="more" id="jobMore">Show all 20</button>
-  </section>
+  <div class="board" id="board">
+    <aside class="rail" id="rail" aria-label="Filters">
+      <label class="rail-search"><svg class="i"><use href="#i-search"/></svg><input id="rq" type="search" placeholder="Filter results" autocomplete="off" aria-label="Filter results"></label>
+      <div class="grp"><h3>Work mode</h3><div id="fMode"></div></div>
+      <div class="grp"><h3>Field</h3><div id="fField"></div></div>
+      <div class="grp"><h3>More</h3><div id="fMore"></div></div>
+      <button class="clear" id="clearAll">Clear all filters</button>
+    </aside>
 
-  <section class="s" id="new">
-    <div class="s-head"><h2>New this week</h2><a href="https://searchon.me/opportunities">All opportunities →</a></div>
-    <p class="s-sub">Internships, scholarships, fellowships and hackathons, by deadline.</p>
-    <div class="bar"><div class="tabs" id="oppF" role="tablist" aria-label="Opportunity type"></div></div>
-    <div id="oppList"></div>
-    <button class="more" id="oppMore">Show more</button>
-  </section>
-
-  <section class="s" id="learn">
-    <div class="s-head"><h2>Guides and project ideas</h2><a href="https://searchon.me/guides">All guides →</a></div>
-    <div class="cols" style="margin-top:28px">
-      <div>
-        <h3>Guides</h3>
-        <a class="lrow" href="https://searchon.me/guides/fully-funded-scholarships-abroad-for-pakistani-students"><b>Fully funded scholarships abroad</b><span class="mono">6 min</span></a>
-        <a class="lrow" href="https://searchon.me/guides/job-interview-preparation-for-fresh-graduates"><b>Interview preparation: a 7-day plan</b><span class="mono">6 min</span></a>
-        <a class="lrow" href="https://searchon.me/guides/write-a-statement-of-purpose-that-gets-you-admitted"><b>Write a statement of purpose that gets you admitted</b><span class="mono">6 min</span></a>
-        <a class="lrow" href="https://searchon.me/guides/spot-fake-job-adverts-and-scholarship-scams"><b>Spot fake job adverts and scholarship scams</b><span class="mono">5 min</span></a>
+    <div class="results">
+      <div class="tabs" id="tabs" role="tablist" aria-label="Type"></div>
+      <div class="res-head">
+        <span id="count"></span>
+        <span style="display:flex;gap:8px;align-items:center">
+          <button class="btn filters-btn" id="filtersBtn"><svg class="i"><use href="#i-filter"/></svg>Filters</button>
+          <select id="sort" aria-label="Sort"><option value="new">Newest</option><option value="due">Deadline</option></select>
+        </span>
       </div>
-      <div>
-        <h3>Final-year projects</h3>
-        <a class="lrow" href="https://searchon.me/fyp-ideas/iot-smart-energy-meter-with-appliance-level-insights"><b>IoT smart energy meter with appliance-level insights</b><span class="mono">EE</span></a>
-        <a class="lrow" href="https://searchon.me/fyp-ideas/financial-ratio-analysis-to-predict-distress-in-listed-pakistani-companies"><b>Predicting distress in listed Pakistani companies</b><span class="mono">Finance</span></a>
-        <a class="lrow" href="https://searchon.me/fyp-ideas/public-perception-of-street-crime-and-safety-in-multan"><b>Public perception of street crime in Multan</b><span class="mono">Soc. Sci.</span></a>
-        <a class="lrow" href="https://searchon.me/fyp-ideas"><b>Fault detection in solar PV arrays with ML</b><span class="mono">EE</span></a>
-      </div>
+      <div class="list" id="list"></div>
+      <div class="more"><button class="btn" id="moreBtn">Show more</button></div>
+    </div>
+  </div>
+
+  <section class="s" id="guides">
+    <div class="s-head"><h2>Guides</h2><a href="https://searchon.me/guides">All 13 guides</a></div>
+    <div class="grid">
+      <a class="card" href="https://searchon.me/guides/fully-funded-scholarships-abroad-for-pakistani-students"><b>Fully funded scholarships abroad</b><small>Scholarships · 6 min read</small></a>
+      <a class="card" href="https://searchon.me/guides/write-a-statement-of-purpose-that-gets-you-admitted"><b>Write a statement of purpose that gets you admitted</b><small>Admissions · 6 min read</small></a>
+      <a class="card" href="https://searchon.me/guides/job-interview-preparation-for-fresh-graduates"><b>Interview preparation: a 7-day plan</b><small>Jobs · 6 min read</small></a>
+      <a class="card" href="https://searchon.me/guides/government-jobs-in-pakistan-nts-pts-fpsc-ppsc"><b>Government jobs in Pakistan: NTS, PTS, FPSC, PPSC</b><small>Jobs · 6 min read</small></a>
+      <a class="card" href="https://searchon.me/guides/linkedin-profile-for-students-step-by-step"><b>Build a LinkedIn profile recruiters find</b><small>Career · 5 min read</small></a>
+      <a class="card" href="https://searchon.me/guides/spot-fake-job-adverts-and-scholarship-scams"><b>Spot fake job adverts and scholarship scams</b><small>Safety · 5 min read</small></a>
     </div>
   </section>
 
-  <div class="news">
-    <div>
-      <h2>Get “New this week” by email.</h2>
-      <p>One email on Mondays with the week's new listings and closing deadlines.</p>
+  <section class="s" id="fyp">
+    <div class="s-head"><h2>Final-year project ideas</h2><a href="https://searchon.me/fyp-ideas">All 17 ideas</a></div>
+    <div class="grid">
+      <a class="card" href="https://searchon.me/fyp-ideas/iot-smart-energy-meter-with-appliance-level-insights"><b>IoT smart energy meter with appliance-level insights</b><small>Electrical Engineering · Intermediate</small></a>
+      <a class="card" href="https://searchon.me/fyp-ideas/financial-ratio-analysis-to-predict-distress-in-listed-pakistani-companies"><b>Predicting distress in listed Pakistani companies</b><small>Finance · Intermediate</small></a>
+      <a class="card" href="https://searchon.me/fyp-ideas/public-perception-of-street-crime-and-safety-in-multan"><b>Public perception of street crime in Multan</b><small>Social Sciences · Beginner</small></a>
+      <a class="card" href="https://searchon.me/fyp-ideas"><b>Fault detection in solar PV arrays using ML</b><small>Electrical Engineering · Advanced</small></a>
+      <a class="card" href="https://searchon.me/fyp-ideas"><b>Climate-responsive housing for hot, dry Multan</b><small>Architecture · Intermediate</small></a>
+      <a class="card" href="https://searchon.me/fyp-ideas"><b>Shelf-life extension of mango pulp</b><small>Natural Sciences · Beginner</small></a>
     </div>
-    <form id="subForm">
-      <input id="email" type="email" placeholder="you@example.com" aria-label="Email address" required>
-      <button type="submit">Subscribe</button>
-    </form>
+  </section>
+
+  <div class="cta">
+    <div><h2>Get “New this week” every Monday</h2><p>The week's new listings and closing deadlines in one short email.</p></div>
+    <form id="subForm"><input id="email" type="email" placeholder="you@example.com" aria-label="Email address" required><button class="btn" type="submit">Subscribe</button></form>
     <p class="note" id="note" aria-live="polite"></p>
   </div>
 </main>
 
 <footer class="wrap">
   <div class="f-grid">
-    <div><a href="#top" class="logo">SearchOn<span style="color:var(--accent)">.me</span></a><p>A free directory of jobs, internships, scholarships and hackathons for students and fresh graduates.</p></div>
+    <div><a href="#top" class="logo"><span class="mark">S</span>SearchOn.me</a><p>A free directory of jobs, internships, scholarships and hackathons for students and fresh graduates.</p></div>
     <div><h4>Opportunities</h4><ul><li><a href="https://searchon.me/jobs">Jobs</a></li><li><a href="https://searchon.me/internships">Internships</a></li><li><a href="https://searchon.me/scholarships">Scholarships</a></li><li><a href="https://searchon.me/hackathons">Hackathons</a></li></ul></div>
     <div><h4>Resources</h4><ul><li><a href="https://searchon.me/guides">Guides</a></li><li><a href="https://searchon.me/fyp-ideas">FYP ideas</a></li><li><a href="https://searchon.me/explore">Explore</a></li></ul></div>
     <div><h4>SearchOn.me</h4><ul><li><a href="https://searchon.me/post-a-listing">Post a job</a></li><li><a href="https://searchon.me/about">About</a></li><li><a href="https://searchon.me/contact">Contact</a></li><li><a href="https://searchon.me/privacy">Privacy</a></li></ul></div>
   </div>
-  <div class="legal mono"><span>© 2026 SearchOn.me · redesign preview</span><span>Listings open on searchon.me</span></div>
+  <div class="legal"><span>© 2026 SearchOn.me · redesign preview</span><span>Listings open on searchon.me</span></div>
 </footer>
 
 <script>
@@ -271,90 +341,148 @@ footer { padding-block: 48px 32px; font-size: 14.5px; }
 (function () {
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const has = (o, q) => !q || (o.title + ' ' + o.org + ' ' + o.loc + ' ' + o.desc).toLowerCase().includes(q);
-  const city = l => l.split(',')[0].replace(/ or .*/, '');
-  const SMALL = matchMedia('(max-width: 860px)').matches;
+  const clean = s => String(s || '').replace(/\s*\(.*?\)\s*/g, ' ').replace(/\s+/g, ' ').trim();
+  const city = l => l.split(',')[0].replace(/ or .*/, '').trim();
+  const SMALL = matchMedia('(max-width: 600px)').matches;
 
-  // Deadlines ("Closes in N days" was captured on 28 Nov 2026)
+  // ---- One dataset: jobs + opportunities ----
   const SNAP = new Date('2026-11-28T00:00:00'), DAY = 86400000;
   const today = new Date(); today.setHours(0, 0, 0, 0);
-  OPPS.forEach(o => {
-    o.due = o.closes ? new Date(SNAP.getTime() + parseInt(o.closes.replace(/\D+/g, ''), 10) * DAY) : o.deadline ? new Date(o.deadline + ' 00:00:00') : null;
-    if (o.due && isNaN(o.due)) o.due = null;
-    o.kind = /Internship/.test(o.type) ? 'Internship' : /Scholarship/.test(o.type) ? 'Scholarship' : /Fellowship/.test(o.type) ? 'Fellowship' : 'Hackathon';
-  });
-  const left = d => Math.round((d - today) / DAY);
-  const day = d => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
-  const leftTxt = d => d === 0 ? 'today' : d === 1 ? '1 day left' : d + ' days left';
-  const shortTitle = t => t.replace(/\s*\(.*?\)\s*/g, ' ').trim();
+  const k = s => s.replace(/\$([\d,]+)/g, (_, n) => '$' + Math.round(parseInt(n.replace(/,/g, ''), 10) / 1000) + 'k');
+  const pay = s => s ? k(s).replace(/\s*(to|-)\s*/, '–').replace(' per hour', '/hr') : '';
+  const ITEMS = [
+    ...JOBS.map((j, i) => ({ ...j, kind: 'Job', order: i, paid: true, funded: false, remote: j.mode === 'Remote' })),
+    ...OPPS.map((o, i) => {
+      const due = o.closes ? new Date(SNAP.getTime() + parseInt(o.closes.replace(/\D+/g, ''), 10) * DAY) : o.deadline ? new Date(o.deadline + ' 00:00:00') : null;
+      const kind = /Internship/.test(o.type) ? 'Internship' : /Scholarship/.test(o.type) ? 'Scholarship' : /Fellowship/.test(o.type) ? 'Fellowship' : 'Hackathon';
+      const text = o.title + ' ' + o.desc;
+      return { ...o, kind, order: i + 0.5, due: due && !isNaN(due) ? due : null, field: null,
+        paid: /\bpaid\b|stipend|fully funded|full-tuition|full tuition|scholarship|\$\d/i.test(text),
+        funded: /fully funded|full[- ]tuition|\$\d/i.test(text),
+        remote: /remote|online/i.test(o.loc + ' ' + o.mode), salary: (o.desc.match(/\$[\d,]+(?:\/hour| per hour)?/) || [])[0] || null };
+    })
+  ];
+  ITEMS.forEach(it => { it.left = it.due ? Math.round((it.due - today) / DAY) : null; it.soon = it.left != null && it.left >= 0 && it.left <= 14; });
 
-  const st = { q: '', jq: '', field: 'All', type: 'All', jobsAll: false, oppsAll: false };
+  // ---- State ----
+  const st = { q: '', type: 'All', modes: new Set(), fields: new Set(), paid: false, soon: false, funded: false, savedOnly: false, sort: 'new', all: false };
+  let saved = new Set();
+  try { saved = new Set(JSON.parse(localStorage.getItem('so-saved') || '[]')); } catch (e) {}
+  const persist = () => { try { localStorage.setItem('so-saved', JSON.stringify([...saved])); } catch (e) {} };
 
-  function tabs(el, items, key, cb) {
-    el.innerHTML = items.map(([v, l, n]) => `<button class="tab" role="tab" data-v="${v}" aria-selected="${st[key] === v}">${l}<span class="n">${n}</span></button>`).join('');
-    el.onclick = e => { const b = e.target.closest('.tab'); if (b) { st[key] = b.dataset.v; cb(); } };
-  }
-
-  // Hero: closing soon
-  const soon = OPPS.filter(o => o.due && left(o.due) >= 0).sort((a, b) => a.due - b.due).slice(0, 5);
-  $('#closing').innerHTML = soon.map(o => `
-    <a class="crow" href="${esc(o.href)}" target="_blank" rel="noopener">
-      <span class="date mono">${day(o.due)}</span>
-      <span><span class="ct">${esc(shortTitle(o.title))}</span><small>${o.kind} · ${esc(o.org.replace(/\s*\(.*?\)/g, ''))}</small></span>
-      <span class="left mono">${left(o.due) <= 14 ? leftTxt(left(o.due)) : ''}</span>
-    </a>`).join('');
-
-  const FIELDS = [['All', 'All'], ['Software', 'Software'], ['Engineering', 'Engineering'], ['Business', 'Business']];
-  function renderJobs() {
-    const q = (st.q + ' ' + st.jq).trim().toLowerCase();
-    const base = JOBS.filter(j => has(j, q));
-    const list = base.filter(j => st.field === 'All' || j.field === st.field);
-    tabs($('#jobF'), FIELDS.map(([v, l]) => [v, l, v === 'All' ? base.length : base.filter(j => j.field === v).length]), 'field', renderJobs);
-    const shown = st.jobsAll || q ? list : list.slice(0, SMALL ? 6 : 8);
-    $('#jobList').innerHTML = shown.map(j => `
-      <a class="row" href="${esc(j.href)}" target="_blank" rel="noopener">
-        <span class="t"><b>${esc(j.title)}</b><small>${esc(j.org.replace(/\s*\(.*?\)/g, ''))}, ${esc(city(j.loc))}</small></span>
-        <span class="side mono">${j.salary ? `<span class="pay">${esc(j.salary.replace(/ to /, '–'))}</span>` : ''}${j.mode ? `<span>${esc(j.mode)}</span>` : ''}</span>
-      </a>`).join('') || `<div class="empty">No jobs match that search.</div>`;
-    $('#jobMore').hidden = shown.length >= list.length;
-    $('#jobMore').textContent = `Show all ${list.length} →`;
-  }
-
-  const TYPES = [['All', 'All'], ['Internship', 'Internships'], ['Scholarship', 'Scholarships'], ['Fellowship', 'Fellowships'], ['Hackathon', 'Hackathons']];
-  function renderOpps() {
+  const match = (it, skip) => {
     const q = st.q.toLowerCase();
-    const base = OPPS.filter(o => has(o, q));
-    const list = base.filter(o => st.type === 'All' || o.kind === st.type).sort((a, b) => (a.due || 9e15) - (b.due || 9e15));
-    tabs($('#oppF'), TYPES.map(([v, l]) => [v, l, v === 'All' ? base.length : base.filter(o => o.kind === v).length]), 'type', () => { st.oppsAll = false; renderOpps(); });
-    const shown = st.oppsAll || q ? list : list.slice(0, SMALL ? 5 : 7);
-    $('#oppList').innerHTML = shown.map(o => {
-      const d = o.due ? left(o.due) : null;
-      return `<a class="row orow" href="${esc(o.href)}" target="_blank" rel="noopener">
-        <span class="date mono">${o.due ? day(o.due) : 'Rolling'}</span>
-        <span class="t"><b>${esc(shortTitle(o.title))}</b><small>${o.kind} · ${esc(o.org.replace(/\s*\(.*?\)/g, ''))}</small></span>
-        <span class="left mono">${d != null && d >= 0 && d <= 14 ? leftTxt(d) : ''}</span>
-      </a>`;
-    }).join('') || `<div class="empty">Nothing matches that search.</div>`;
-    $('#oppMore').hidden = shown.length >= list.length;
-    $('#oppMore').textContent = `Show all ${list.length} →`;
-  }
+    if (q && !(it.title + ' ' + it.org + ' ' + it.loc + ' ' + it.desc + ' ' + it.kind).toLowerCase().includes(q)) return false;
+    if (skip !== 'type' && st.type !== 'All' && it.kind !== st.type) return false;
+    if (st.modes.size && !st.modes.has(it.remote ? 'Remote' : it.mode || 'On-site')) return false;
+    if (st.fields.size && !st.fields.has(it.field)) return false;
+    if (st.paid && !it.paid) return false;
+    if (st.funded && !it.funded) return false;
+    if (st.soon && !it.soon) return false;
+    if (st.savedOnly && !saved.has(it.href)) return false;
+    return true;
+  };
 
-  $('#jq').addEventListener('input', e => { st.jq = e.target.value; renderJobs(); });
-  $('#jobMore').onclick = () => { st.jobsAll = true; renderJobs(); };
-  $('#oppMore').onclick = () => { st.oppsAll = true; renderOpps(); };
+  // ---- Hiring strip ----
+  const byOrg = {};
+  JOBS.forEach(j => { const o = clean(j.org); byOrg[o] = (byOrg[o] || 0) + 1; });
+  $('#hiring').insertAdjacentHTML('beforeend', Object.entries(byOrg).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([o, n]) =>
+    `<button class="co" data-org="${esc(o)}"><span class="mono-mk">${esc(o[0])}</span>${esc(o)}<small>${n} ${n === 1 ? 'role' : 'roles'}</small></button>`).join(''));
+  $('#hiring').addEventListener('click', e => { const b = e.target.closest('.co'); if (!b) return; reset(); st.q = b.dataset.org; $('#rq').value = st.q; render(); jump(); });
 
-  function go(t) {
-    st.q = ''; $('#q').value = '';
-    if (t === 'job') { renderJobs(); renderOpps(); $('#jobs').scrollIntoView({ behavior: 'smooth' }); }
-    else { st.type = t; st.oppsAll = false; renderJobs(); renderOpps(); $('#new').scrollIntoView({ behavior: 'smooth' }); }
+  // ---- Rail ----
+  const MODES = ['On-site', 'Hybrid', 'Remote'], FIELDS = ['Software', 'Engineering', 'Business'];
+  function opt(name, val, label, checked, n) {
+    return `<label class="opt"><input type="checkbox" data-f="${name}" value="${esc(val)}" ${checked ? 'checked' : ''}><span>${label}</span><small>${n}</small></label>`;
   }
-  document.querySelectorAll('[data-go]').forEach(el => el.addEventListener('click', e => { e.preventDefault(); go(el.dataset.go); }));
-  $('#heroSearch').addEventListener('submit', e => {
-    e.preventDefault(); st.q = $('#q').value.trim(); st.field = 'All'; st.type = 'All';
-    renderJobs(); renderOpps(); $('#jobs').scrollIntoView({ behavior: 'smooth' });
+  function renderRail() {
+    const base = ITEMS.filter(it => st.type === 'All' || it.kind === st.type);
+    const mk = it => it.remote ? 'Remote' : it.mode || 'On-site';
+    $('#fMode').innerHTML = MODES.map(m => opt('mode', m, m, st.modes.has(m), base.filter(it => mk(it) === m).length)).join('');
+    $('#fField').innerHTML = FIELDS.map(f => opt('field', f, f === 'Business' ? 'Business & sales' : f, st.fields.has(f), base.filter(it => it.field === f).length)).join('');
+    $('#fMore').innerHTML = opt('paid', 1, 'Paid or funded', st.paid, base.filter(it => it.paid).length) +
+      opt('funded', 1, 'Fully funded', st.funded, base.filter(it => it.funded).length) +
+      opt('soon', 1, 'Closes within 14 days', st.soon, base.filter(it => it.soon).length) +
+      opt('saved', 1, 'Saved only', st.savedOnly, base.filter(it => saved.has(it.href)).length);
+  }
+  $('#rail').addEventListener('change', e => {
+    const t = e.target; if (!t.dataset.f) return;
+    const f = t.dataset.f;
+    if (f === 'mode') t.checked ? st.modes.add(t.value) : st.modes.delete(t.value);
+    else if (f === 'field') t.checked ? st.fields.add(t.value) : st.fields.delete(t.value);
+    else if (f === 'paid') st.paid = t.checked; else if (f === 'funded') st.funded = t.checked;
+    else if (f === 'soon') st.soon = t.checked; else if (f === 'saved') st.savedOnly = t.checked;
+    st.all = false; render();
   });
+  $('#rq').addEventListener('input', e => { st.q = e.target.value; st.all = false; render(); });
+  function reset() { st.q = ''; st.type = 'All'; st.modes.clear(); st.fields.clear(); st.paid = st.funded = st.soon = st.savedOnly = false; st.all = false; $('#rq').value = ''; }
+  $('#clearAll').onclick = () => { reset(); render(); };
+
+  // ---- Tabs ----
+  const TYPES = [['All', 'All'], ['Job', 'Jobs'], ['Internship', 'Internships'], ['Scholarship', 'Scholarships'], ['Fellowship', 'Fellowships'], ['Hackathon', 'Hackathons']];
+  function renderTabs() {
+    const base = ITEMS.filter(it => match(it, 'type'));
+    $('#tabs').innerHTML = TYPES.map(([v, l]) => `<button class="tab" role="tab" data-v="${v}" aria-selected="${st.type === v}">${l}<small>${v === 'All' ? base.length : base.filter(it => it.kind === v).length}</small></button>`).join('');
+  }
+  $('#tabs').onclick = e => { const b = e.target.closest('.tab'); if (b) { st.type = b.dataset.v; st.all = false; render(); } };
+  $('#sort').onchange = e => { st.sort = e.target.value; render(); };
+  $('#filtersBtn').onclick = () => $('#rail').classList.toggle('open');
+
+  // ---- List ----
+  const fmt = d => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+  const KLBL = { Job: 'Job', Internship: 'Internship', Scholarship: 'Scholarship', Fellowship: 'Fellowship', Hackathon: 'Hackathon' };
+  function row(it) {
+    const org = clean(it.org);
+    const metaBits = [esc(org), esc(city(it.loc))];
+    if (it.kind === 'Job' && it.mode) metaBits.push(esc(it.mode));
+    if (it.salary) metaBits.push(`<span class="pay">${esc(pay(it.salary))}</span>`);
+    metaBits.push(it.due ? 'Apply by ' + fmt(it.due) : 'Rolling');
+    const isSaved = saved.has(it.href);
+    return `<article class="job">
+      <span class="mono-mk" aria-hidden="true">${esc(org[0] || '•')}</span>
+      <div class="jb">
+        <a class="ttl" href="${esc(it.href)}" target="_blank" rel="noopener">${esc(it.kind === 'Job' ? it.title : clean(it.title))}</a>
+        <div class="meta">${metaBits.map(b => `<span class="mb">${b}</span>`).join('<span class="sep">·</span>')}</div>
+        <div class="badges"><span class="b">${KLBL[it.kind]}</span>${it.isNew ? '<span class="b new">New</span>' : ''}${it.soon ? `<span class="b due">${it.left === 0 ? 'Closes today' : it.left === 1 ? '1 day left' : it.left + ' days left'}</span>` : ''}</div>
+      </div>
+      <div class="acts">
+        <button class="btn save" data-save="${esc(it.href)}" aria-pressed="${isSaved}" aria-label="${isSaved ? 'Saved' : 'Save'}" title="${isSaved ? 'Saved' : 'Save'}"><svg class="i"><use href="#i-bm"/></svg></button>
+        <a class="btn btn-dark apply" href="${esc(it.href)}" target="_blank" rel="noopener">Apply</a>
+      </div>
+    </article>`;
+  }
+  function render() {
+    renderTabs(); renderRail();
+    let list = ITEMS.filter(it => match(it));
+    if (st.sort === 'due') list.sort((a, b) => (a.due && a.left >= 0 ? a.due : 9e15) - (b.due && b.left >= 0 ? b.due : 9e15));
+    else list.sort((a, b) => a.order - b.order);
+    const per = SMALL ? 6 : 10;
+    const shown = st.all ? list : list.slice(0, per);
+    $('#count').textContent = `${list.length} ${list.length === 1 ? 'result' : 'results'}`;
+    $('#list').innerHTML = shown.map(row).join('') || `<div class="empty"><b>No matches</b>Try removing a filter or searching a different word.</div>`;
+    $('#moreBtn').hidden = shown.length >= list.length;
+    $('#moreBtn').textContent = `Show ${list.length - shown.length} more`;
+    $('#savedCount').textContent = saved.size;
+  }
+  $('#list').addEventListener('click', e => {
+    const b = e.target.closest('[data-save]'); if (!b) return;
+    const h = b.dataset.save; saved.has(h) ? saved.delete(h) : saved.add(h); persist(); render();
+  });
+  $('#moreBtn').onclick = () => { st.all = true; render(); };
+  $('#savedLink').onclick = () => { reset(); st.savedOnly = true; render(); jump(); };
+
+  // ---- Hero ----
+  const jump = () => $('#board').scrollIntoView({ behavior: 'smooth' });
+  $('#heroSearch').addEventListener('submit', e => { e.preventDefault(); reset(); st.q = $('#q').value.trim(); st.type = $('#qType').value; $('#rq').value = st.q; render(); jump(); });
+  document.querySelectorAll('[data-type]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); reset(); st.type = a.dataset.type; render(); jump(); }));
+  document.querySelectorAll('[data-sg]').forEach(b => b.addEventListener('click', () => {
+    reset();
+    ({ paidIntern: () => { st.type = 'Internship'; st.paid = true; }, funded: () => { st.funded = true; }, software: () => { st.type = 'Job'; st.fields.add('Software'); },
+       remote: () => { st.modes.add('Remote'); }, closing: () => { st.soon = true; st.sort = 'due'; $('#sort').value = 'due'; } })[b.dataset.sg]();
+    render(); jump();
+  }));
   $('#subForm').addEventListener('submit', e => { e.preventDefault(); $('#note').textContent = 'This is a preview, so nothing was sent. Subscribe on searchon.me.'; });
 
-  renderJobs(); renderOpps();
+  render();
 })();
 </script>
