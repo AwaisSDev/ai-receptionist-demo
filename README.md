@@ -2,7 +2,8 @@
 
 Static HTML/CSS/JS, no build step.
 
-- `/` : search-first redesign (top 20 jobs, pill filters)
+- `/` : minimal redesign (X-post style hero, latest jobs, new this week)
+- `/jobboard/` : fuller job-board version
 - `/notion/` : earlier Notion-style concept
 
 ## Deploy on Vercel
