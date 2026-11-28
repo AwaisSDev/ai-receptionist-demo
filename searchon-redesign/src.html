@@ -2,252 +2,405 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Inter:wght@400;500;600;700&display=swap">
 <style>
-/* Layout: centered hero with a two-part search (Wellfound), a "hiring now" strip, then a real board:
-   type tabs on top, filters in a left rail (TrueUp), compact rows with Save/Apply (Wellfound/YC).
-   Notion-like surface: white, ink, hairline borders, small radii. Serif only for headings. */
+/* Layout: multi-page job site (hash routes). White cards on a soft grey ground, blue as the working color,
+   orange / yellow / teal / violet as category colors. Serif headings, Inter UI. */
 :root {
-  --bg: #ffffff;
-  --panel: #f7f7f5;
-  --hover: #f3f3f1;
-  --line: #e8e7e4;
-  --line-2: #d9d8d4;
-  --ink: #191918;
-  --muted: #64635f;
-  --faint: #9b9a96;
-  --link: #1f6fd1;
-  --btn: #191918;
-  --btn-ink: #ffffff;
-  --green: #1d7a46; --green-bg: #e6f3eb;
-  --red: #c4372a;   --red-bg: #fcebe9;
-  --shadow: 0 1px 2px rgba(25,25,24,.05), 0 6px 20px rgba(25,25,24,.06);
+  --bg: #f5f6f8; --card: #ffffff; --soft: #f0f2f5; --hover: #f7f8fa; --line: #e6e8ec; --line-2: #d5d9e0;
+  --ink: #14161a; --muted: #5d6470; --faint: #98a0ac;
+  --blue: #2160e8; --blue-s: #e8efff; --blue-ink: #ffffff;
+  --orange: #e8622f; --orange-s: #fff0e8;
+  --yellow: #c98a00; --yellow-s: #fff5d6; --yellow-solid: #f3b51f;
+  --teal: #13756e; --teal-s: #e1f3f0;
+  --violet: #6650e0; --violet-s: #efecff;
+  --pink: #cc3d80; --pink-s: #fdebf3;
+  --green: #1a8a4c; --green-s: #e3f5ea;
+  --red: #d33a2c; --red-s: #fdecea;
+  --logo-bg: #ffffff; --show-l: block; --show-d: none;
+  --shadow: 0 1px 2px rgba(20,22,26,.04), 0 8px 24px rgba(20,22,26,.06);
   --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
   --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #131312; --panel: #1b1b1a; --hover: #202020; --line: #2a2a28; --line-2: #3a3a37;
-    --ink: #ededeb; --muted: #a6a5a0; --faint: #72716d; --link: #6fa8ff; --btn: #ededeb; --btn-ink: #131312;
-    --green: #6fd39b; --green-bg: #17301f; --red: #ff8a7d; --red-bg: #3a1a17;
-    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 6px 20px rgba(0,0,0,.35); color-scheme: dark;
+    --bg: #0d0f13; --card: #15181e; --soft: #1b1f26; --hover: #1a1e25; --line: #252a33; --line-2: #343a45;
+    --ink: #eef0f4; --muted: #a3aab6; --faint: #6f7684;
+    --blue: #6b97ff; --blue-s: #172443; --blue-ink: #0d0f13;
+    --orange: #ff9467; --orange-s: #3a2116; --yellow: #f5c451; --yellow-s: #352a0d; --yellow-solid: #f3b51f;
+    --teal: #5fd0c3; --teal-s: #0f2e2b; --violet: #a797ff; --violet-s: #231d47; --pink: #ff8cc0; --pink-s: #3a1629;
+    --green: #67d79a; --green-s: #12301f; --red: #ff8a7e; --red-s: #3a1916;
+    --logo-bg: #050505; --show-l: none; --show-d: block;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35); color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #131312; --panel: #1b1b1a; --hover: #202020; --line: #2a2a28; --line-2: #3a3a37;
-  --ink: #ededeb; --muted: #a6a5a0; --faint: #72716d; --link: #6fa8ff; --btn: #ededeb; --btn-ink: #131312;
-  --green: #6fd39b; --green-bg: #17301f; --red: #ff8a7d; --red-bg: #3a1a17;
-  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 6px 20px rgba(0,0,0,.35); color-scheme: dark;
+  --bg: #0d0f13; --card: #15181e; --soft: #1b1f26; --hover: #1a1e25; --line: #252a33; --line-2: #343a45;
+  --ink: #eef0f4; --muted: #a3aab6; --faint: #6f7684;
+  --blue: #6b97ff; --blue-s: #172443; --blue-ink: #0d0f13;
+  --orange: #ff9467; --orange-s: #3a2116; --yellow: #f5c451; --yellow-s: #352a0d; --yellow-solid: #f3b51f;
+  --teal: #5fd0c3; --teal-s: #0f2e2b; --violet: #a797ff; --violet-s: #231d47; --pink: #ff8cc0; --pink-s: #3a1629;
+  --green: #67d79a; --green-s: #12301f; --red: #ff8a7e; --red-s: #3a1916;
+  --logo-bg: #050505; --show-l: none; --show-d: block;
+  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35); color-scheme: dark;
 }
+.k-Job { --c: var(--blue); --cs: var(--blue-s); }
+.k-Internship { --c: var(--teal); --cs: var(--teal-s); }
+.k-Scholarship { --c: var(--yellow); --cs: var(--yellow-s); }
+.k-Fellowship { --c: var(--violet); --cs: var(--violet-s); }
+.k-Hackathon { --c: var(--orange); --cs: var(--orange-s); }
+.k-Paper { --c: var(--pink); --cs: var(--pink-s); }
+.k-Certification { --c: var(--green); --cs: var(--green-s); }
+.k-Guide { --c: var(--orange); --cs: var(--orange-s); }
+.k-Fyp { --c: var(--yellow); --cs: var(--yellow-s); }
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 14.5px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-decoration: none; }
-button, input, select { font: inherit; color: inherit; }
-h1, h2 { font-family: var(--serif); font-weight: 500; letter-spacing: -0.015em; margin: 0; text-wrap: balance; }
+button, input, select, textarea { font: inherit; color: inherit; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; letter-spacing: -0.015em; margin: 0; text-wrap: balance; }
+h1 em, h2 em { font-style: italic; color: var(--blue); }
 p { margin: 0; }
-:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 6px; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 6px; }
 .i { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 .wrap { max-width: 1160px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.lnk { color: var(--blue); }
+.lnk:hover { text-decoration: underline; text-underline-offset: 2px; }
 
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 7px; font-size: 13.5px; font-weight: 500; border: 1px solid var(--line-2); background: var(--bg); cursor: pointer; white-space: nowrap; transition: background .12s; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 34px; padding: 0 13px; border-radius: 999px; font-size: 13.5px; font-weight: 500; border: 1px solid var(--line-2); background: var(--card); cursor: pointer; white-space: nowrap; transition: background .12s, opacity .12s; }
 .btn:hover { background: var(--hover); }
-.btn-dark { background: var(--btn); color: var(--btn-ink); border-color: var(--btn); }
-.btn-dark:hover { background: var(--btn); opacity: .86; }
+.btn-blue { background: var(--blue); color: var(--blue-ink); border-color: var(--blue); }
+.btn-blue:hover { background: var(--blue); opacity: .9; }
+.btn-lg { height: 42px; padding: 0 18px; font-size: 14.5px; }
+
+/* Logos */
+.lg { width: 26px; height: 26px; border-radius: 7px; border: 1px solid var(--line); background: #fff; display: grid; place-items: center; overflow: hidden; flex: none; }
+.lg img { width: 100%; height: 100%; object-fit: contain; padding: 3px; display: block; }
+.lg.dual { background: var(--logo-bg); }
+.lg .ld { display: var(--show-d); } .lg .ll { display: var(--show-l); }
+.lg.mono { background: var(--cs, var(--soft)); color: var(--c, var(--ink)); font: 600 14px/1 var(--serif); border-color: transparent; }
 
 /* Nav */
-.nav { display: flex; align-items: center; height: 60px; gap: 26px; }
-.logo { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 15.5px; letter-spacing: -.01em; }
-.mark { width: 26px; height: 26px; border: 1.6px solid var(--ink); border-radius: 6px; display: grid; place-items: center; font: 600 17px/1 var(--serif); box-shadow: 2px 2px 0 var(--ink); background: var(--bg); }
-.links { display: flex; gap: 4px; }
-.links a { padding: 6px 10px; border-radius: 6px; color: var(--muted); font-size: 14px; }
-.links a:hover { background: var(--hover); color: var(--ink); }
+.top { background: var(--card); border-bottom: 1px solid var(--line); }
+.nav { display: flex; align-items: center; height: 62px; gap: 22px; }
+.logo { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 16px; letter-spacing: -.02em; }
+.mark { width: 30px; height: 30px; border-radius: 9px; background: var(--blue); color: #fff; display: grid; place-items: center; font: 600 18px/1 var(--serif); position: relative; }
+.mark::after { content: ""; position: absolute; right: -3px; top: -3px; width: 10px; height: 10px; border-radius: 50%; background: var(--orange); border: 2px solid var(--card); }
+.logo .tld { color: var(--blue); }
+.links { display: flex; gap: 2px; }
+.links a { padding: 7px 11px; border-radius: 999px; color: var(--muted); font-size: 14px; font-weight: 500; }
+.links a:hover { background: var(--soft); color: var(--ink); }
+.links a.on { background: var(--blue-s); color: var(--blue); }
 .nav-r { margin-left: auto; display: flex; gap: 8px; align-items: center; }
-.saved-link { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 14px; padding: 6px 8px; border-radius: 6px; cursor: pointer; border: 0; background: none; }
-.saved-link:hover { background: var(--hover); color: var(--ink); }
-.saved-link b { font-weight: 600; color: var(--ink); font-size: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 0 6px; }
+.saved-link { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 14px; padding: 7px 10px; border-radius: 999px; }
+.saved-link:hover { background: var(--soft); color: var(--ink); }
+.saved-link b { font-weight: 600; color: var(--blue); font-size: 12px; background: var(--blue-s); border-radius: 999px; padding: 0 7px; }
+.menu-btn { display: none; width: 34px; padding: 0; }
+.menu { display: none; padding-bottom: 12px; }
+.menu.open { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+.menu a { padding: 9px 10px; border-radius: 9px; color: var(--muted); }
+.menu a:hover { background: var(--soft); color: var(--ink); }
 
 /* Hero */
-.hero { text-align: center; padding-block: 56px 36px; }
-.pill { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 3px 11px 3px 4px; }
-.pill b { background: var(--ink); color: var(--bg); font-weight: 500; font-size: 11px; border-radius: 999px; padding: 1px 8px; }
+.hero { text-align: center; padding-block: 56px 40px; }
+.pill { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px 4px 4px; }
+.pill b { background: var(--blue); color: var(--blue-ink); font-weight: 600; font-size: 11px; border-radius: 999px; padding: 1px 8px; }
 .hero h1 { font-size: clamp(36px, 5.6vw, 60px); line-height: 1.05; margin-top: 18px; }
-.hero .sub { color: var(--muted); font-size: 16px; margin: 14px auto 0; max-width: 520px; }
-.search { display: flex; align-items: center; max-width: 640px; margin: 28px auto 0; border: 1px solid var(--line-2); border-radius: 12px; background: var(--bg); box-shadow: var(--shadow); padding: 5px; }
+.hero .sub { color: var(--muted); font-size: 16px; margin: 14px auto 0; max-width: 540px; }
+.search { display: flex; align-items: center; max-width: 660px; margin: 28px auto 0; border: 1px solid var(--line); border-radius: 18px; background: var(--card); box-shadow: var(--shadow); padding: 6px; }
 .search label { display: flex; align-items: center; gap: 9px; padding: 0 12px; min-width: 0; }
 .search .what { flex: 1.6; }
 .search .type { flex: 1; border-left: 1px solid var(--line); }
 .search .i { color: var(--faint); }
-.search input, .search select { border: 0; outline: none; background: transparent; width: 100%; height: 42px; font-size: 14.5px; min-width: 0; }
+.search input, .search select { border: 0; outline: none; background: transparent; width: 100%; height: 44px; font-size: 14.5px; min-width: 0; }
 .search select { cursor: pointer; appearance: none; color: var(--ink); }
 .search input::placeholder { color: var(--faint); }
-.search .btn-dark { height: 42px; padding: 0 20px; border-radius: 8px; font-size: 14.5px; }
-.suggest { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-top: 14px; font-size: 13px; color: var(--faint); align-items: center; }
-.sg { height: 28px; padding: 0 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--muted); font-size: 13px; cursor: pointer; white-space: nowrap; }
-.sg:hover { border-color: var(--line-2); color: var(--ink); }
+.search .btn-blue { height: 44px; padding: 0 22px; border-radius: 13px; font-size: 14.5px; }
+.suggest { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+.sg { display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--muted); font-size: 13px; cursor: pointer; white-space: nowrap; }
+.sg:hover { color: var(--ink); border-color: var(--line-2); }
+.sg .d { width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
+.hstats { display: flex; justify-content: center; gap: 10px; margin-top: 30px; flex-wrap: wrap; }
+.hs { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 16px; display: flex; gap: 10px; align-items: center; text-align: left; }
+.hs .ic { width: 32px; height: 32px; border-radius: 9px; background: var(--c); color: #fff; display: grid; place-items: center; }
+.hs b { display: block; font: 600 18px/1.1 var(--sans); font-variant-numeric: tabular-nums; }
+.hs small { color: var(--muted); font-size: 12.5px; }
 
-/* Hiring now strip */
-.hiring { border-block: 1px solid var(--line); background: var(--panel); }
-.hiring .wrap { display: flex; align-items: center; gap: 10px; height: 64px; overflow-x: auto; scrollbar-width: none; }
+/* Hiring strip */
+.hiring { border-block: 1px solid var(--line); background: var(--card); }
+.hiring .wrap { display: flex; align-items: center; gap: 10px; height: 66px; overflow-x: auto; scrollbar-width: none; }
 .hiring .wrap::-webkit-scrollbar { display: none; }
 .hiring .lbl { font-size: 12.5px; color: var(--faint); white-space: nowrap; margin-right: 6px; }
-.co { display: inline-flex; align-items: center; gap: 9px; height: 40px; padding: 0 12px 0 6px; border: 1px solid var(--line); border-radius: 9px; background: var(--bg); white-space: nowrap; cursor: pointer; font-size: 13.5px; font-weight: 500; }
-.co:hover { border-color: var(--line-2); }
+.co { display: inline-flex; align-items: center; gap: 9px; height: 40px; padding: 0 13px 0 6px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); white-space: nowrap; cursor: pointer; font-size: 13.5px; font-weight: 500; }
+.co:hover { border-color: var(--line-2); background: var(--hover); }
+.co .lg { border-radius: 50%; }
 .co small { color: var(--faint); font-weight: 400; font-size: 12.5px; }
-.lg { width: 26px; height: 26px; border-radius: 6px; border: 1px solid var(--line); background: #fff; display: grid; place-items: center; overflow: hidden; flex: none; }
-.lg img { width: 100%; height: 100%; object-fit: contain; padding: 3px; display: block; }
-.lg.mono { background: var(--panel); font: 600 14px/1 var(--serif); color: var(--ink); }
-.mono-mk { width: 26px; height: 26px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel); display: grid; place-items: center; font: 600 14px/1 var(--serif); color: var(--ink); flex: none; }
 
 /* Categories */
-.cats { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; padding-top: 32px; }
-.cat { display: flex; flex-direction: column; gap: 14px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); cursor: pointer; text-align: left; transition: background .12s, border-color .12s, transform .12s; }
-.cat:hover { background: var(--hover); border-color: var(--line-2); transform: translateY(-1px); }
-.cat .ci { width: 36px; height: 36px; border-radius: 9px; border: 1px solid var(--line); background: var(--panel); display: grid; place-items: center; }
-.cat .ci .i { width: 18px; height: 18px; stroke-width: 1.6; }
+.cats { display: grid; grid-template-columns: repeat(8, 1fr); gap: 10px; }
+.cat { display: flex; flex-direction: column; gap: 16px; padding: 14px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); text-align: left; transition: transform .12s, box-shadow .12s; }
+.cat:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.sq { width: 38px; height: 38px; border-radius: 11px; background: var(--c); color: #fff; display: grid; place-items: center; flex: none; }
+.sq .i { width: 19px; height: 19px; stroke-width: 1.9; }
 .cat b { display: block; font-weight: 600; font-size: 14px; }
 .cat small { color: var(--faint); font-size: 12.5px; }
 
-/* Board */
-.board-head { padding-top: 48px; }
-.board { display: grid; grid-template-columns: 220px 1fr; gap: 36px; padding-block: 20px 24px; align-items: start; }
-.rail { position: sticky; top: 16px; font-size: 13.5px; }
-.rail h3 { font-size: 12px; font-weight: 600; color: var(--faint); margin: 0 0 8px; text-transform: uppercase; letter-spacing: .05em; }
-.rail .grp { padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid var(--line); }
-.rail .grp:last-of-type { border-bottom: 0; }
-.opt { display: flex; align-items: center; gap: 9px; padding: 4px 0; cursor: pointer; color: var(--muted); }
-.opt:hover { color: var(--ink); }
-.opt input { accent-color: var(--ink); width: 14px; height: 14px; margin: 0; }
-.opt span { flex: 1; }
-.opt small { color: var(--faint); font-size: 12px; font-variant-numeric: tabular-nums; }
-.clear { border: 0; background: none; padding: 0; color: var(--link); cursor: pointer; font-size: 13px; }
-.rail-search { display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 8px; padding: 0 10px; height: 34px; margin-bottom: 16px; background: var(--bg); }
-.rail-search:focus-within { border-color: var(--line-2); }
-.rail-search input { border: 0; outline: none; background: transparent; width: 100%; font-size: 13.5px; min-width: 0; }
-.rail-search .i { color: var(--faint); }
-
-.results { min-width: 0; }
-.tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
-.tabs::-webkit-scrollbar { display: none; }
-.tab { height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--muted); font-size: 13.5px; font-weight: 500; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
-.tab:hover { border-color: var(--line-2); color: var(--ink); }
-.tab small { color: var(--faint); font-size: 12px; font-variant-numeric: tabular-nums; }
-.tab[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
-.tab[aria-selected="true"] small { color: var(--bg); opacity: .65; }
-.res-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 18px 0 8px; font-size: 13px; color: var(--muted); }
-.res-head select { border: 1px solid var(--line); border-radius: 7px; background: var(--bg); height: 30px; padding: 0 8px; font-size: 13px; cursor: pointer; }
-.filters-btn { display: none; }
-
-.list { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-.job { display: grid; grid-template-columns: 42px 1fr auto; gap: 14px; align-items: center; padding: 14px 16px; border-bottom: 1px solid var(--line); transition: background .12s; }
-.job:last-child { border-bottom: 0; }
-.job:hover { background: var(--hover); }
-.job .lg { width: 42px; height: 42px; border-radius: 10px; font-size: 18px; }
-.job .lg img { padding: 5px; }
-.jb { min-width: 0; }
-.ttl { font-weight: 600; font-size: 15px; line-height: 1.35; display: inline; }
-.ttl:hover { text-decoration: underline; text-underline-offset: 2px; }
-.meta { color: var(--muted); font-size: 13px; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.meta .sep { color: var(--faint); margin: 0 5px; }
-.meta .pay { color: var(--ink); }
-.meta .mb { white-space: nowrap; }
-.badges { display: flex; gap: 6px; margin-top: 7px; flex-wrap: wrap; }
-.b { height: 20px; padding: 0 7px; border-radius: 5px; font-size: 11.5px; font-weight: 500; display: inline-flex; align-items: center; background: var(--panel); border: 1px solid var(--line); color: var(--muted); }
-.b.new { background: var(--green-bg); border-color: transparent; color: var(--green); }
-.b.due { background: var(--red-bg); border-color: transparent; color: var(--red); }
-.acts { display: flex; gap: 6px; }
-.save { width: 32px; padding: 0; }
-.save svg { width: 15px; height: 15px; }
-.save[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-.save[aria-pressed="true"] svg { fill: currentColor; }
-.empty { padding: 36px 16px; text-align: center; color: var(--muted); }
-.empty b { display: block; color: var(--ink); font-size: 15px; margin-bottom: 4px; }
-.more { display: flex; justify-content: center; margin-top: 16px; }
-
-/* Notion-style grids */
+/* Sections */
 section.s { padding-block: 56px 0; }
 .s-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 18px; }
 .sh { display: flex; gap: 14px; align-items: flex-start; }
-.sh-ic { width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); display: grid; place-items: center; flex: none; margin-top: 2px; }
-.sh-ic .i { width: 20px; height: 20px; stroke-width: 1.6; }
+.sh .sq { width: 40px; height: 40px; margin-top: 2px; }
+.sh h2 { font-size: clamp(26px, 3vw, 32px); line-height: 1.15; }
 .sh p { color: var(--muted); font-size: 14px; margin-top: 4px; }
-.sh h2 em { font-style: italic; color: var(--muted); }
-.s-head h2 { font-size: clamp(26px, 3vw, 32px); }
-.s-head a { color: var(--link); font-size: 13.5px; white-space: nowrap; }
-.s-head a:hover { text-decoration: underline; }
-.grid-lbl { font-size: 14px; font-weight: 600; margin: 22px 0 10px; }
-.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.card { display: flex; gap: 12px; align-items: flex-start; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; transition: background .12s, border-color .12s; min-width: 0; }
-.card:hover { background: var(--hover); border-color: var(--line-2); }
-.card .ci { width: 30px; height: 30px; border-radius: 8px; background: var(--panel); border: 1px solid var(--line); display: grid; place-items: center; flex: none; color: var(--muted); }
-.card .ci .i { width: 16px; height: 16px; }
-.card > span:last-child { min-width: 0; }
-.card b { display: block; font-weight: 600; font-size: 13.5px; line-height: 1.35; }
-.card small { display: block; color: var(--faint); font-size: 12.5px; margin-top: 3px; }
+.s-head > a { color: var(--blue); font-size: 13.5px; font-weight: 500; white-space: nowrap; }
+.s-head > a:hover { text-decoration: underline; }
 
-/* CTA (X-post) + footer */
-.cta { margin-top: 64px; border-radius: 16px; background: #191918; color: #ededeb; padding: 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; border: 1px solid var(--line); }
-.cta > * { min-width: 0; }
-.cta h2 { font-size: clamp(24px, 3vw, 30px); }
-.cta p { color: #a6a5a0; margin-top: 6px; }
-.cta form { display: flex; gap: 6px; background: #252524; border: 1px solid #353533; border-radius: 10px; padding: 5px; }
-.cta input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; color: #ededeb; padding: 0 10px; font-size: 14px; }
-.cta input::placeholder { color: #72716d; }
-.cta .btn { background: #ededeb; color: #191918; border-color: #ededeb; height: 36px; }
-.note { grid-column: 2; font-size: 12.5px; color: #a6a5a0; margin-top: -18px; min-height: 1.2em; }
-footer { margin-top: 56px; border-top: 1px solid var(--line); padding-block: 36px 28px; font-size: 13.5px; }
+/* Closing soon blue card + reach */
+.duo { display: grid; grid-template-columns: 1.3fr 1fr; gap: 14px; }
+.bluecard { background: var(--blue); color: #fff; border-radius: 22px; padding: 22px; position: relative; overflow: hidden; }
+.bluecard::before { content: ""; position: absolute; inset: auto -60px -80px auto; width: 240px; height: 240px; border-radius: 50%; background: rgba(255,255,255,.08); }
+.bluecard h2 { font-size: 28px; color: #fff; }
+.bluecard h2 em { color: #cfe0ff; }
+.bluecard .bc-sub { color: rgba(255,255,255,.75); font-size: 14px; margin-top: 4px; }
+.bc-row { display: grid; grid-template-columns: 34px 1fr auto; gap: 12px; align-items: center; padding: 11px 12px; margin-top: 8px; border-radius: 14px; background: rgba(255,255,255,.1); position: relative; }
+.bc-row:hover { background: rgba(255,255,255,.16); }
+.bc-row .lg { width: 34px; height: 34px; border-color: transparent; }
+.bc-row b { font-weight: 600; font-size: 14px; line-height: 1.3; display: block; }
+.bc-row small { color: rgba(255,255,255,.7); font-size: 12.5px; }
+.bc-row .days { background: #fff; color: #1d4ed8; font-weight: 600; font-size: 12px; border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+:root[data-theme="dark"] .bluecard, :root:not([data-theme="light"]) .bluecard { --x: 0; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bluecard { background: #2152c9; } }
+:root[data-theme="dark"] .bluecard { background: #2152c9; }
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 20px; }
+.panel h3 { font: 600 14px var(--sans); display: flex; justify-content: space-between; align-items: center; }
+.panel h3 span { font-weight: 500; font-size: 12px; color: var(--teal); background: var(--teal-s); border-radius: 999px; padding: 2px 9px; }
+.views { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 12px; }
+.views div { background: var(--soft); border-radius: 14px; padding: 12px 14px; }
+.views b { display: block; font: 600 22px/1.1 var(--sans); font-variant-numeric: tabular-nums; }
+.views small { color: var(--muted); font-size: 12.5px; }
+.bar-row { display: grid; grid-template-columns: 110px 1fr 46px; gap: 10px; align-items: center; font-size: 13px; padding: 4px 0; }
+.bar-row .c { color: var(--muted); }
+.bar { height: 7px; border-radius: 99px; background: var(--soft); overflow: hidden; }
+.bar i { display: block; height: 100%; border-radius: 99px; background: var(--blue); }
+.bar-row .n { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+
+/* Page header */
+.page-head { padding-block: 36px 8px; }
+.crumbs { font-size: 13px; color: var(--faint); display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+.crumbs a:hover { color: var(--blue); }
+.page-head h1 { font-size: clamp(32px, 4.4vw, 44px); line-height: 1.1; }
+.page-head p { color: var(--muted); font-size: 15.5px; margin-top: 8px; max-width: 660px; }
+.ph-row { display: flex; gap: 16px; align-items: flex-start; }
+.ph-row .sq { width: 54px; height: 54px; border-radius: 15px; margin-top: 4px; }
+.ph-row .sq .i { width: 26px; height: 26px; }
+
+/* Board */
+.where { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; margin-bottom: 16px; font-size: 13.5px; color: var(--muted); }
+.where .i { color: var(--blue); }
+.where select { border: 1px solid var(--line); border-radius: 999px; background: var(--soft); height: 30px; padding: 0 10px; font-weight: 600; color: var(--ink); cursor: pointer; }
+.where .btn { margin-left: auto; height: 30px; }
+.board { display: grid; grid-template-columns: 224px 1fr; gap: 28px; padding-block: 4px 24px; align-items: start; }
+.rail { position: sticky; top: 16px; font-size: 13.5px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; }
+.rail h3 { font: 600 12px var(--sans); color: var(--faint); margin: 0 0 6px; text-transform: uppercase; letter-spacing: .05em; }
+.rail .grp { padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--line); }
+.opt { display: flex; align-items: center; gap: 9px; padding: 4px 0; cursor: pointer; color: var(--muted); }
+.opt:hover { color: var(--ink); }
+.opt input { accent-color: var(--blue); width: 14px; height: 14px; margin: 0; }
+.opt span { flex: 1; }
+.opt small { color: var(--faint); font-size: 12px; font-variant-numeric: tabular-nums; }
+.clear { border: 0; background: none; padding: 0; color: var(--blue); cursor: pointer; font-size: 13px; font-weight: 500; }
+.rail-search { display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 999px; padding: 0 12px; height: 34px; margin-bottom: 14px; background: var(--soft); }
+.rail-search input { border: 0; outline: none; background: transparent; width: 100%; font-size: 13.5px; min-width: 0; }
+.rail-search .i { color: var(--faint); }
+.results { min-width: 0; }
+.tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { height: 34px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--muted); font-size: 13.5px; font-weight: 500; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+.tab:hover { color: var(--ink); border-color: var(--line-2); }
+.tab small { color: var(--faint); font-size: 12px; font-variant-numeric: tabular-nums; }
+.tab[aria-selected="true"] { background: var(--blue); border-color: var(--blue); color: var(--blue-ink); }
+.tab[aria-selected="true"] small { color: var(--blue-ink); opacity: .75; }
+.res-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 14px 0 10px; font-size: 13px; color: var(--muted); }
+.res-head select { border: 1px solid var(--line); border-radius: 999px; background: var(--card); height: 32px; padding: 0 10px; font-size: 13px; cursor: pointer; }
+.filters-btn { display: none; }
+.list { display: grid; gap: 8px; }
+.job { display: grid; grid-template-columns: 44px 1fr auto; gap: 14px; align-items: center; padding: 14px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; transition: box-shadow .12s, border-color .12s; }
+.job:hover { box-shadow: var(--shadow); border-color: transparent; }
+.job .lg { width: 44px; height: 44px; border-radius: 12px; font-size: 18px; }
+.job .lg img { padding: 6px; }
+.jb { min-width: 0; }
+.ttl { font-weight: 600; font-size: 15px; line-height: 1.35; }
+.ttl:hover { color: var(--blue); }
+.meta { color: var(--muted); font-size: 13px; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.meta .sep { color: var(--faint); margin: 0 5px; }
+.meta .pay { color: var(--green); font-weight: 600; }
+.meta .mb { white-space: nowrap; }
+.badges { display: flex; gap: 6px; margin-top: 7px; flex-wrap: wrap; }
+.b { height: 21px; padding: 0 8px; border-radius: 999px; font-size: 11.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 5px; background: var(--cs, var(--soft)); color: var(--c, var(--muted)); white-space: nowrap; }
+.b.new { background: var(--green-s); color: var(--green); }
+.b.due { background: var(--red-s); color: var(--red); }
+.b.plain { background: var(--soft); color: var(--muted); }
+.acts { display: flex; gap: 6px; }
+.save { width: 34px; padding: 0; }
+.save[aria-pressed="true"] { background: var(--blue-s); color: var(--blue); border-color: transparent; }
+.save[aria-pressed="true"] svg { fill: currentColor; }
+.empty { padding: 40px 16px; text-align: center; color: var(--muted); background: var(--card); border: 1px dashed var(--line-2); border-radius: 16px; }
+.empty b { display: block; color: var(--ink); font-size: 15px; margin-bottom: 4px; }
+.empty .btn { margin-top: 14px; }
+.more { display: flex; justify-content: center; margin-top: 16px; }
+
+/* Cards */
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.card { display: flex; gap: 12px; align-items: flex-start; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; transition: box-shadow .12s, transform .12s; min-width: 0; }
+.card:hover { box-shadow: var(--shadow); transform: translateY(-1px); }
+.card .sq { width: 34px; height: 34px; border-radius: 10px; }
+.card .sq .i { width: 17px; height: 17px; }
+.card > span:last-child { min-width: 0; }
+.card b { display: block; font-weight: 600; font-size: 14px; line-height: 1.35; }
+.card small { display: block; color: var(--faint); font-size: 12.5px; margin-top: 3px; }
+.card p { color: var(--muted); font-size: 13px; margin-top: 6px; }
+.filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; align-items: center; }
+
+/* Trust + newsletter */
+.trust { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.tr { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: flex; gap: 12px; }
+.tr b { display: block; font-weight: 600; font-size: 14.5px; }
+.tr p { color: var(--muted); font-size: 13.5px; margin-top: 2px; }
+.news { margin-top: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 28px; display: grid; grid-template-columns: 1fr 1.15fr; gap: 28px; align-items: start; }
+.news h2 { font-size: clamp(24px, 3vw, 30px); }
+.news .ns { color: var(--muted); margin-top: 6px; }
+.topics { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.topic { display: flex; align-items: center; gap: 9px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; cursor: pointer; font-size: 13.5px; background: var(--card); }
+.topic:has(input:checked) { border-color: var(--c); background: var(--cs); }
+.topic input { accent-color: var(--blue); margin: 0; }
+.news-in { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.inp { width: 100%; border: 1px solid var(--line-2); border-radius: 12px; background: var(--card); height: 42px; padding: 0 12px; font-size: 14px; outline: none; }
+.inp:focus { border-color: var(--blue); }
+.consent { display: flex; gap: 8px; align-items: flex-start; font-size: 12.5px; color: var(--muted); margin-top: 10px; }
+.consent input { accent-color: var(--blue); margin-top: 2px; }
+.note { font-size: 13px; color: var(--green); margin-top: 8px; min-height: 1.2em; }
+
+/* Detail */
+.detail { display: grid; grid-template-columns: 1fr 330px; gap: 28px; padding-block: 8px 24px; align-items: start; }
+.d-head { display: flex; gap: 18px; align-items: flex-start; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 20px; margin-top: 4px; }
+.d-head .lg { width: 66px; height: 66px; border-radius: 16px; font-size: 26px; }
+.d-head .lg img { padding: 9px; }
+.d-head h1 { font-size: clamp(24px, 3.2vw, 34px); line-height: 1.15; }
+.d-head .meta { white-space: normal; font-size: 14px; margin-top: 8px; }
+.prose { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 22px 24px; }
+.prose h2 { font-size: 22px; margin: 26px 0 10px; }
+.prose h2:first-child { margin-top: 0; }
+.prose p { font-size: 15.5px; line-height: 1.65; }
+.prose ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 6px; font-size: 15px; }
+.prose li::marker { color: var(--blue); }
+.facts { display: grid; grid-template-columns: 160px 1fr; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-size: 14px; margin: 0; }
+.facts dt, .facts dd { margin: 0; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.facts dt { color: var(--muted); background: var(--soft); }
+.facts dt:last-of-type, .facts dd:last-of-type { border-bottom: 0; }
+.note-box { border-radius: 14px; background: var(--blue-s); color: var(--ink); padding: 12px 14px; font-size: 13.5px; display: flex; gap: 10px; margin-top: 20px; }
+.note-box .i { margin-top: 2px; color: var(--blue); }
+.side { position: sticky; top: 16px; display: grid; gap: 12px; }
+.box { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 18px; }
+.box h3 { font: 600 12px var(--sans); color: var(--faint); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 10px; }
+.deadline { font: 500 30px/1.1 var(--serif); }
+.deadline + small { color: var(--muted); display: block; margin-top: 4px; }
+.btn-row { display: flex; gap: 8px; margin-top: 14px; }
+.btn-row .btn-blue { flex: 1; }
+.mini { display: flex; gap: 10px; align-items: center; padding: 9px 0; border-top: 1px solid var(--line); }
+.mini:first-of-type { border-top: 0; padding-top: 0; }
+.mini b { font-weight: 600; font-size: 13px; line-height: 1.35; display: block; }
+.mini small { color: var(--faint); font-size: 12px; }
+.mini:hover b { color: var(--blue); }
+.steps { counter-reset: s; display: grid; gap: 10px; margin-top: 10px; }
+.step { display: flex; gap: 12px; align-items: flex-start; font-size: 14.5px; }
+.step::before { counter-increment: s; content: counter(s); width: 24px; height: 24px; border-radius: 50%; background: var(--blue-s); color: var(--blue); display: grid; place-items: center; font-size: 12px; font-weight: 700; flex: none; }
+.article { max-width: 760px; margin: 0 auto; padding-block: 8px 24px; }
+.lede { font-size: 18px; color: var(--muted); margin-top: 12px; line-height: 1.55; }
+
+/* Forms */
+.form-wrap { display: grid; grid-template-columns: 1fr 320px; gap: 28px; padding-block: 8px 24px; align-items: start; }
+.form { display: grid; gap: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 22px; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.fld label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+.fld label small { color: var(--faint); font-weight: 400; }
+.fld input, .fld select, .fld textarea { width: 100%; border: 1px solid var(--line-2); border-radius: 12px; background: var(--card); padding: 10px 12px; font-size: 14px; outline: none; }
+.fld textarea { min-height: 120px; resize: vertical; }
+.fld input:focus, .fld select:focus, .fld textarea:focus { border-color: var(--blue); }
+.err { color: var(--red); font-size: 12.5px; margin-top: 4px; }
+.ok { background: var(--green-s); color: var(--green); border-radius: 12px; padding: 12px 14px; font-size: 14px; font-weight: 500; }
+.auth { max-width: 420px; margin: 0 auto; padding-block: 40px 24px; }
+.auth h1 { font-size: 34px; text-align: center; }
+.auth .sub { text-align: center; color: var(--muted); margin: 6px 0 18px; }
+.seg { display: grid; grid-template-columns: 1fr 1fr; background: var(--soft); border-radius: 999px; padding: 4px; }
+.seg button { border: 0; background: none; height: 34px; border-radius: 999px; font-size: 13.5px; color: var(--muted); cursor: pointer; font-weight: 500; }
+.seg button[aria-selected="true"] { background: var(--blue); color: var(--blue-ink); }
+.divider { display: flex; align-items: center; gap: 10px; color: var(--faint); font-size: 12.5px; }
+.divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 20px; }
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+.stat b { display: block; font: 600 26px/1.1 var(--sans); color: var(--c); }
+.stat small { color: var(--muted); }
+
+footer { margin-top: 64px; background: var(--card); border-top: 1px solid var(--line); padding-block: 36px 28px; font-size: 13.5px; }
 .f-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 24px; }
 .f-grid p { color: var(--muted); margin-top: 10px; max-width: 280px; }
 .f-grid h4 { margin: 0 0 10px; font-size: 12.5px; font-weight: 600; color: var(--faint); }
 .f-grid ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
 .f-grid li a { color: var(--muted); }
-.f-grid li a:hover { color: var(--ink); }
+.f-grid li a:hover { color: var(--blue); }
 .legal { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 32px; color: var(--faint); font-size: 12.5px; }
+.toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--ink); color: var(--card); padding: 9px 16px; border-radius: 999px; font-size: 13.5px; box-shadow: var(--shadow); z-index: 50; }
 
-/* Mobile */
+@media (max-width: 1050px) { .cats { grid-template-columns: repeat(4, 1fr); } }
 @media (max-width: 900px) {
   .links { display: none; }
-  .board { grid-template-columns: 1fr; gap: 0; padding-top: 24px; }
-  .rail { position: static; display: none; border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  .menu-btn { display: inline-flex; }
+  .board, .detail, .form-wrap, .duo, .news { grid-template-columns: 1fr; }
+  .rail { position: static; display: none; margin-bottom: 4px; }
   .rail.open { display: block; }
   .filters-btn { display: inline-flex; }
-  .grid { grid-template-columns: 1fr 1fr; }
-  .cats { grid-template-columns: repeat(3, 1fr); }
-  .cta { grid-template-columns: 1fr; padding: 24px 20px; }
-  .note { grid-column: 1; margin-top: -14px; }
+  .side { position: static; }
+  .grid, .trust { grid-template-columns: 1fr 1fr; }
   .f-grid { grid-template-columns: 1fr 1fr; }
   .f-grid > div:first-child { grid-column: 1 / -1; }
+  .stats { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 600px) {
   .nav-r .hide-sm { display: none; }
-  .hero { padding-block: 36px 28px; }
+  .hero { padding-block: 34px 28px; }
   .hero .sub { font-size: 15px; }
-  .search { flex-direction: column; align-items: stretch; padding: 4px; }
+  .search { flex-direction: column; align-items: stretch; padding: 5px; border-radius: 16px; }
   .search .type { border-left: 0; border-top: 1px solid var(--line); }
-  .search .btn-dark { margin-top: 4px; }
-  .suggest { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; margin-inline: -20px; padding-inline: 20px; }
-  .suggest::-webkit-scrollbar { display: none; }
-  .suggest .lbl { display: none; }
+  .search .btn-blue { margin-top: 4px; }
+  .suggest, .hstats { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; margin-inline: -20px; padding-inline: 20px; }
+  .suggest::-webkit-scrollbar, .hstats::-webkit-scrollbar { display: none; }
+  .hs { flex: none; }
+  .cats { display: flex; overflow-x: auto; scrollbar-width: none; margin-inline: -20px; padding: 2px 20px; gap: 8px; }
+  .cats::-webkit-scrollbar { display: none; }
+  .cat { flex: 0 0 128px; padding: 12px; gap: 10px; }
   .tabs { margin-inline: -20px; padding-inline: 20px; }
-  .job { grid-template-columns: 36px 1fr 30px; gap: 12px; padding: 12px 14px; align-items: start; }
-  .job .lg { width: 36px; height: 36px; font-size: 16px; }
+  .sh .sq { width: 34px; height: 34px; }
+  .s-head > a { display: none; }
+  .job { grid-template-columns: 38px 1fr 32px; gap: 12px; padding: 12px; align-items: start; border-radius: 14px; }
+  .job .lg { width: 38px; height: 38px; font-size: 16px; }
   .ttl { font-size: 14.5px; }
   .meta { white-space: normal; font-size: 12.5px; }
-  .badges { margin-top: 6px; }
   .acts .apply { display: none; }
-  .save { width: 30px; height: 30px; }
-  .grid { grid-template-columns: 1fr; gap: 8px; }
-  .cats { display: flex; overflow-x: auto; scrollbar-width: none; margin-inline: -20px; padding: 24px 20px 2px; gap: 8px; }
-  .cats::-webkit-scrollbar { display: none; }
-  .cat { flex: 0 0 132px; padding: 12px; gap: 10px; }
-  .board-head { padding-top: 36px; }
-  .sh-ic { width: 34px; height: 34px; }
-  .s-head a { display: none; }
-  .grid .card:nth-child(n+5) { display: none; }
+  .save { width: 32px; height: 32px; }
+  .grid, .trust, .topics, .news-in, .row2 { grid-template-columns: 1fr; }
+  .home .grid .card:nth-child(n+5) { display: none; }
+  .bar-row { grid-template-columns: 96px 1fr 44px; }
+  .news, .prose, .form { padding: 18px; }
+  .facts { grid-template-columns: 110px 1fr; }
+  .d-head { padding: 16px; }
+  .d-head .lg { width: 52px; height: 52px; }
+  .where .btn { margin-left: 0; }
+  .bc-row { grid-template-columns: 34px 1fr; }
+  .bc-row .days { grid-column: 2; justify-self: start; }
+  .bluecard { padding: 18px; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -255,6 +408,11 @@ footer { margin-top: 56px; border-top: 1px solid var(--line); padding-block: 36p
   <symbol id="i-bm" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></symbol>
   <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
   <symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
   <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/></symbol>
   <symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5z"/><path d="M6 12v5c3 2.5 9 2.5 12 0v-5M22 10v6"/></symbol>
@@ -263,287 +421,506 @@ footer { margin-top: 56px; border-top: 1px solid var(--line); padding-block: 36p
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H20v-3"/></symbol>
   <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
   <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+  <symbol id="i-badge" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-2.5 5 2.5-1.5-7"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 21s7-3.5 7-9.5V5l-7-2.5L5 5v6.5C5 17.5 12 21 12 21z"/><path d="m9.5 12 2 2 3.5-3.5"/></symbol>
   <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></symbol>
   <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
   <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
   <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
-  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
-  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 21c0-9 5-15 15-16-1 10-7 15-15 16z"/><path d="M5 21 13 13"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="i-unlock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.8-1.2"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
 </svg>
 
-<div class="wrap">
+<div class="top"><div class="wrap">
   <nav class="nav" aria-label="Main">
-    <a href="#top" class="logo" id="top"><span class="mark">S</span>SearchOn.me</a>
-    <div class="links">
-      <a href="#board" data-type="Job">Jobs</a>
-      <a href="#board" data-type="Internship">Internships</a>
-      <a href="#board" data-type="Scholarship">Scholarships</a>
-      <a href="#guides">Guides</a>
-      <a href="#fyp">FYP ideas</a>
+    <a href="#home" class="logo"><span class="mark">S</span><span>SearchOn<span class="tld">.me</span></span></a>
+    <div class="links" id="links">
+      <a href="#jobs">Jobs</a><a href="#internships">Internships</a><a href="#scholarships">Scholarships</a>
+      <a href="#hackathons">Hackathons</a><a href="#guides">Guides</a><a href="#fyp">FYP ideas</a>
     </div>
     <div class="nav-r">
-      <button class="saved-link" id="savedLink"><svg class="i"><use href="#i-bm"/></svg><span class="hide-sm">Saved</span><b id="savedCount">0</b></button>
-      <a href="https://searchon.me/sign-in" class="btn hide-sm">Sign in</a>
-      <a href="https://searchon.me/post-a-listing?type=job" class="btn btn-dark">Post a job</a>
+      <a href="#saved" class="saved-link"><svg class="i"><use href="#i-bm"/></svg><span class="hide-sm">Saved</span><b id="savedCount">0</b></a>
+      <a href="#signin" class="btn hide-sm">Sign in</a>
+      <a href="#post" class="btn btn-blue">Post a job</a>
+      <button class="btn menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false"><svg class="i"><use href="#i-menu"/></svg></button>
     </div>
   </nav>
-
-  <header class="hero">
-    <a href="#board" class="pill"><b>New</b>825 opportunities added this week</a>
-    <h1>Find your next job,<br>internship or scholarship</h1>
-    <p class="sub">1,414 open listings for students and fresh graduates, each linked to the official source. Free, no account needed.</p>
-    <form class="search" id="heroSearch" role="search">
-      <label class="what"><svg class="i"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Role, company or keyword" autocomplete="off" aria-label="Keyword"></label>
-      <label class="type"><select id="qType" aria-label="Type">
-        <option value="All">All types</option><option value="Job">Jobs</option><option value="Internship">Internships</option>
-        <option value="Scholarship">Scholarships</option><option value="Fellowship">Fellowships</option><option value="Hackathon">Hackathons</option>
-      </select><svg class="i"><use href="#i-down"/></svg></label>
-      <button class="btn btn-dark" type="submit">Search</button>
-    </form>
-    <div class="suggest">
-      <span class="lbl">Try</span>
-      <button class="sg" data-sg="paidIntern">Paid internships</button>
-      <button class="sg" data-sg="funded">Fully funded</button>
-      <button class="sg" data-sg="software">Software jobs</button>
-      <button class="sg" data-sg="remote">Remote</button>
-      <button class="sg" data-sg="closing">Closing this week</button>
-    </div>
-  </header>
-</div>
-
-<div class="hiring" aria-label="Companies hiring now">
-  <div class="wrap" id="hiring"><span class="lbl">Hiring now</span></div>
-</div>
-
-<main class="wrap">
-  <div class="cats" id="cats">
-    <button class="cat" data-type="Job"><span class="ci"><svg class="i"><use href="#i-brief"/></svg></span><span><b>Jobs</b><small data-count="Job"></small></span></button>
-    <button class="cat" data-type="Internship"><span class="ci"><svg class="i"><use href="#i-flask"/></svg></span><span><b>Internships</b><small data-count="Internship"></small></span></button>
-    <button class="cat" data-type="Scholarship"><span class="ci"><svg class="i"><use href="#i-cap"/></svg></span><span><b>Scholarships</b><small data-count="Scholarship"></small></span></button>
-    <button class="cat" data-type="Fellowship"><span class="ci"><svg class="i"><use href="#i-globe"/></svg></span><span><b>Fellowships</b><small data-count="Fellowship"></small></span></button>
-    <button class="cat" data-type="Hackathon"><span class="ci"><svg class="i"><use href="#i-code"/></svg></span><span><b>Hackathons</b><small data-count="Hackathon"></small></span></button>
-    <a class="cat" href="#guides"><span class="ci"><svg class="i"><use href="#i-book"/></svg></span><span><b>Guides</b><small>13 free guides</small></span></a>
+  <div class="menu" id="menu">
+    <a href="#jobs">Jobs</a><a href="#internships">Internships</a><a href="#scholarships">Scholarships</a><a href="#fellowships">Fellowships</a>
+    <a href="#hackathons">Hackathons</a><a href="#papers">Calls for papers</a><a href="#certifications">Certifications</a><a href="#guides">Guides</a>
+    <a href="#fyp">FYP ideas</a><a href="#saved">Saved</a><a href="#signin">Sign in</a><a href="#about">About</a>
   </div>
+</div></div>
 
-  <div class="board-head s-head">
-    <div class="sh"><span class="sh-ic"><svg class="i"><use href="#i-bolt"/></svg></span><div><h2>Open opportunities <em>this week</em></h2><p>Jobs, internships, scholarships and more for students and new graduates. Updated 28 Nov 2026.</p></div></div>
-    <a href="https://searchon.me/opportunities">Browse all 1,414</a>
-  </div>
-  <div class="board" id="board">
-    <aside class="rail" id="rail" aria-label="Filters">
-      <label class="rail-search"><svg class="i"><use href="#i-search"/></svg><input id="rq" type="search" placeholder="Filter results" autocomplete="off" aria-label="Filter results"></label>
-      <div class="grp"><h3>Work mode</h3><div id="fMode"></div></div>
-      <div class="grp"><h3>Field</h3><div id="fField"></div></div>
-      <div class="grp"><h3>More</h3><div id="fMore"></div></div>
-      <button class="clear" id="clearAll">Clear all filters</button>
-    </aside>
+<main id="app"></main>
 
-    <div class="results">
-      <div class="tabs" id="tabs" role="tablist" aria-label="Type"></div>
-      <div class="res-head">
-        <span id="count"></span>
-        <span style="display:flex;gap:8px;align-items:center">
-          <button class="btn filters-btn" id="filtersBtn"><svg class="i"><use href="#i-filter"/></svg>Filters</button>
-          <select id="sort" aria-label="Sort"><option value="new">Newest</option><option value="due">Deadline</option></select>
-        </span>
-      </div>
-      <div class="list" id="list"></div>
-      <div class="more"><button class="btn" id="moreBtn">Show more</button></div>
-    </div>
-  </div>
-
-  <section class="s" id="guides">
-    <div class="s-head"><div class="sh"><span class="sh-ic"><svg class="i"><use href="#i-book"/></svg></span><div><h2>Guides <em>for applying</em></h2><p>Short reads on scholarships, interviews, CVs and staying safe.</p></div></div><a href="https://searchon.me/guides">All 13 guides</a></div>
-    <div class="grid">
-      <a class="card" href="https://searchon.me/guides/fully-funded-scholarships-abroad-for-pakistani-students"><span class="ci"><svg class="i"><use href="#i-cap"/></svg></span><span><b>Fully funded scholarships abroad</b><small>Scholarships · 6 min read</small></span></a>
-      <a class="card" href="https://searchon.me/guides/write-a-statement-of-purpose-that-gets-you-admitted"><span class="ci"><svg class="i"><use href="#i-file"/></svg></span><span><b>Write a statement of purpose that gets you admitted</b><small>Admissions · 6 min read</small></span></a>
-      <a class="card" href="https://searchon.me/guides/job-interview-preparation-for-fresh-graduates"><span class="ci"><svg class="i"><use href="#i-chat"/></svg></span><span><b>Interview preparation: a 7-day plan</b><small>Jobs · 6 min read</small></span></a>
-      <a class="card" href="https://searchon.me/guides/government-jobs-in-pakistan-nts-pts-fpsc-ppsc"><span class="ci"><svg class="i"><use href="#i-home"/></svg></span><span><b>Government jobs in Pakistan: NTS, PTS, FPSC, PPSC</b><small>Jobs · 6 min read</small></span></a>
-      <a class="card" href="https://searchon.me/guides/linkedin-profile-for-students-step-by-step"><span class="ci"><svg class="i"><use href="#i-user"/></svg></span><span><b>Build a LinkedIn profile recruiters find</b><small>Career · 5 min read</small></span></a>
-      <a class="card" href="https://searchon.me/guides/spot-fake-job-adverts-and-scholarship-scams"><span class="ci"><svg class="i"><use href="#i-shield"/></svg></span><span><b>Spot fake job adverts and scholarship scams</b><small>Safety · 5 min read</small></span></a>
-    </div>
-  </section>
-
-  <section class="s" id="fyp">
-    <div class="s-head"><div class="sh"><span class="sh-ic"><svg class="i"><use href="#i-bulb"/></svg></span><div><h2>Final-year project <em>ideas</em></h2><p>Scoped projects with a field and difficulty, ready to pitch to your supervisor.</p></div></div><a href="https://searchon.me/fyp-ideas">All 17 ideas</a></div>
-    <div class="grid">
-      <a class="card" href="https://searchon.me/fyp-ideas/iot-smart-energy-meter-with-appliance-level-insights"><span class="ci"><svg class="i"><use href="#i-bolt"/></svg></span><span><b>IoT smart energy meter with appliance-level insights</b><small>Electrical Engineering · Intermediate</small></span></a>
-      <a class="card" href="https://searchon.me/fyp-ideas/financial-ratio-analysis-to-predict-distress-in-listed-pakistani-companies"><span class="ci"><svg class="i"><use href="#i-chart"/></svg></span><span><b>Predicting distress in listed Pakistani companies</b><small>Finance · Intermediate</small></span></a>
-      <a class="card" href="https://searchon.me/fyp-ideas/public-perception-of-street-crime-and-safety-in-multan"><span class="ci"><svg class="i"><use href="#i-user"/></svg></span><span><b>Public perception of street crime in Multan</b><small>Social Sciences · Beginner</small></span></a>
-      <a class="card" href="https://searchon.me/fyp-ideas"><span class="ci"><svg class="i"><use href="#i-sun"/></svg></span><span><b>Fault detection in solar PV arrays using ML</b><small>Electrical Engineering · Advanced</small></span></a>
-      <a class="card" href="https://searchon.me/fyp-ideas"><span class="ci"><svg class="i"><use href="#i-home"/></svg></span><span><b>Climate-responsive housing for hot, dry Multan</b><small>Architecture · Intermediate</small></span></a>
-      <a class="card" href="https://searchon.me/fyp-ideas"><span class="ci"><svg class="i"><use href="#i-leaf"/></svg></span><span><b>Shelf-life extension of mango pulp</b><small>Natural Sciences · Beginner</small></span></a>
-    </div>
-  </section>
-
-  <div class="cta">
-    <div><h2>Get “New this week” every Monday</h2><p>The week's new listings and closing deadlines in one short email.</p></div>
-    <form id="subForm"><input id="email" type="email" placeholder="you@example.com" aria-label="Email address" required><button class="btn" type="submit">Subscribe</button></form>
-    <p class="note" id="note" aria-live="polite"></p>
-  </div>
-</main>
-
-<footer class="wrap">
+<footer><div class="wrap">
   <div class="f-grid">
-    <div><a href="#top" class="logo"><span class="mark">S</span>SearchOn.me</a><p>A free directory of jobs, internships, scholarships and hackathons for students and fresh graduates.</p></div>
-    <div><h4>Opportunities</h4><ul><li><a href="https://searchon.me/jobs">Jobs</a></li><li><a href="https://searchon.me/internships">Internships</a></li><li><a href="https://searchon.me/scholarships">Scholarships</a></li><li><a href="https://searchon.me/hackathons">Hackathons</a></li></ul></div>
-    <div><h4>Resources</h4><ul><li><a href="https://searchon.me/guides">Guides</a></li><li><a href="https://searchon.me/fyp-ideas">FYP ideas</a></li><li><a href="https://searchon.me/explore">Explore</a></li></ul></div>
-    <div><h4>SearchOn.me</h4><ul><li><a href="https://searchon.me/post-a-listing">Post a job</a></li><li><a href="https://searchon.me/about">About</a></li><li><a href="https://searchon.me/contact">Contact</a></li><li><a href="https://searchon.me/privacy">Privacy</a></li></ul></div>
+    <div><a href="#home" class="logo"><span class="mark">S</span><span>SearchOn<span class="tld">.me</span></span></a><p>A free hub for students and fresh graduates to find jobs, internships, scholarships, hackathons and guides.</p></div>
+    <div><h4>Opportunities</h4><ul><li><a href="#opportunities">New this week</a></li><li><a href="#jobs">Jobs</a></li><li><a href="#internships">Internships</a></li><li><a href="#scholarships">Scholarships</a></li><li><a href="#hackathons">Hackathons</a></li><li><a href="#fellowships">Fellowships &amp; exchanges</a></li><li><a href="#papers">Calls for papers</a></li><li><a href="#certifications">Certifications</a></li></ul></div>
+    <div><h4>Resources</h4><ul><li><a href="#guides">Guides</a></li><li><a href="#fyp">Final-year project ideas</a></li><li><a href="#opportunities">Explore everything</a></li><li><a href="#saved">Saved</a></li></ul></div>
+    <div><h4>SearchOn.me</h4><ul><li><a href="#post">Post a job</a></li><li><a href="#signin">Sign in / Sign up</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact us</a></li></ul></div>
   </div>
-  <div class="legal"><span>© 2026 SearchOn.me · redesign preview</span><span>Listings open on searchon.me</span></div>
-</footer>
+  <div class="legal"><span>© 2026 SearchOn.me · redesign preview with sample content</span><span>IP geolocation by DB-IP</span></div>
+</div></footer>
+<div class="toast" id="toast" hidden></div>
 
 <script>
 /*__DATA__*/
 (function () {
   const $ = s => document.querySelector(s);
+  const app = $('#app');
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const clean = s => String(s || '').replace(/\s*\(.*?\)\s*/g, ' ').replace(/\s+/g, ' ').trim();
-  const city = l => l.split(',')[0].replace(/ or .*/, '').trim();
-  const SMALL = matchMedia('(max-width: 600px)').matches;
-  const logo = (org, cls = '') => LOGOS[org] ? `<span class="lg ${cls}"><img src="${LOGOS[org]}" alt="" loading="lazy"></span>` : `<span class="lg mono ${cls}">${esc((clean(org)[0] || '•').toUpperCase())}</span>`;
-
-  // ---- One dataset: jobs + opportunities ----
-  const SNAP = new Date('2026-11-28T00:00:00'), DAY = 86400000;
+  const city = l => (l || '').split(',')[0].replace(/ or .*/, '').trim();
+  const icon = id => `<svg class="i"><use href="#${id}"/></svg>`;
+  const small = () => matchMedia('(max-width: 600px)').matches;
+  const DAY = 86400000;
   const today = new Date(); today.setHours(0, 0, 0, 0);
-  const k = s => s.replace(/\$([\d,]+)/g, (_, n) => '$' + Math.round(parseInt(n.replace(/,/g, ''), 10) / 1000) + 'k');
-  const pay = s => s ? k(s).replace(/\s*(to|-)\s*/, '–').replace(' per hour', '/hr') : '';
-  const ITEMS = [
-    ...JOBS.map((j, i) => ({ ...j, kind: 'Job', order: i, paid: true, funded: false, remote: j.mode === 'Remote' })),
-    ...OPPS.map((o, i) => {
-      const due = o.closes ? new Date(SNAP.getTime() + parseInt(o.closes.replace(/\D+/g, ''), 10) * DAY) : o.deadline ? new Date(o.deadline + ' 00:00:00') : null;
-      const kind = /Internship/.test(o.type) ? 'Internship' : /Scholarship/.test(o.type) ? 'Scholarship' : /Fellowship/.test(o.type) ? 'Fellowship' : 'Hackathon';
-      const text = o.title + ' ' + o.desc;
-      return { ...o, kind, order: i + 0.5, due: due && !isNaN(due) ? due : null, field: null,
-        paid: /\bpaid\b|stipend|fully funded|full-tuition|full tuition|scholarship|\$\d/i.test(text),
-        funded: /fully funded|full[- ]tuition|\$\d/i.test(text),
-        remote: /remote|online/i.test(o.loc + ' ' + o.mode), salary: (o.desc.match(/\$[\d,]+(?:\/hour| per hour)?/) || [])[0] || null };
-    })
-  ];
-  ITEMS.forEach(it => { it.left = it.due ? Math.round((it.due - today) / DAY) : null; it.soon = it.left != null && it.left >= 0 && it.left <= 14; });
 
-  // ---- State ----
-  const st = { q: '', type: 'All', modes: new Set(), fields: new Set(), paid: false, soon: false, funded: false, savedOnly: false, sort: 'new', all: false };
+  const KINDS = {
+    Job: { label: 'Jobs', one: 'Job', route: 'jobs', icon: 'i-brief', sub: 'Fresh-graduate roles', blurb: 'Entry-level and new-graduate roles from companies hiring fresh graduates.' },
+    Internship: { label: 'Internships', one: 'Internship', route: 'internships', icon: 'i-flask', sub: 'Summer & industrial', blurb: 'Summer, research and industrial internships, many of them paid.' },
+    Scholarship: { label: 'Scholarships', one: 'Scholarship', route: 'scholarships', icon: 'i-cap', sub: 'MS, PhD & abroad', blurb: 'Fully and partly funded scholarships for undergraduate, MS and PhD study.' },
+    Fellowship: { label: 'Fellowships', one: 'Fellowship', route: 'fellowships', icon: 'i-globe', sub: 'Exchanges & programs', blurb: 'Fellowships, exchanges and policy programs for students and recent graduates.' },
+    Hackathon: { label: 'Hackathons', one: 'Hackathon', route: 'hackathons', icon: 'i-code', sub: 'Competitions & contests', blurb: 'Hackathons, competitions and contests with prizes and recognition.' },
+    Paper: { label: 'Calls for papers', one: 'Call for papers', route: 'papers', icon: 'i-file', sub: 'Conferences & journals', blurb: 'Conferences and journals accepting submissions from student researchers.' },
+    Certification: { label: 'Certifications', one: 'Certification', route: 'certifications', icon: 'i-badge', sub: 'Courses & training', blurb: 'Free and funded training programs, bootcamps and certifications.' }
+  };
+  const ROUTE_KIND = Object.fromEntries(Object.entries(KINDS).map(([k, v]) => [v.route, k]));
+  const k$ = s => s.replace(/\$([\d,]+)/g, (_, n) => '$' + Math.round(parseInt(n.replace(/,/g, ''), 10) / 1000) + 'k');
+  const pay = s => s ? k$(s).replace(/\s*(to|-)\s*/, '–').replace(' per hour', '/hr') : '';
+  ITEMS.forEach(it => {
+    it.dueDate = it.due ? new Date(it.due + 'T00:00:00') : null;
+    it.left = it.dueDate ? Math.round((it.dueDate - today) / DAY) : null;
+    it.closed = it.left != null && it.left < 0;
+    it.soon = it.left != null && it.left >= 0 && it.left <= 14;
+    const text = it.title + ' ' + it.desc;
+    it.paid = it.kind === 'Job' || /\bpaid\b|stipend|funded|tuition|scholarship|\$\d|free/i.test(text);
+    it.funded = it.kind !== 'Job' && /fully funded|full[- ]tuition|tuition-free|\$\d/i.test(text);
+    it.wm = (it.mode === 'Remote' || /remote|online|virtual/i.test(it.loc)) ? 'Remote' : it.mode || 'On-site';
+  });
+  const BY_SLUG = Object.fromEntries(ITEMS.map(it => [it.slug, it]));
+  const COUNTRIES = [...new Set(ITEMS.map(it => it.country))].sort((a, b) => ITEMS.filter(i => i.country === b).length - ITEMS.filter(i => i.country === a).length);
+  let homeCountry = 'United States';
+  try { homeCountry = localStorage.getItem('so-country') || homeCountry; } catch (e) {}
+
+  const logo = (org, kind) => {
+    const L = LOGOS[org];
+    if (!L) return `<span class="lg mono k-${kind || 'Job'}" aria-hidden="true">${esc((clean(org)[0] || '•').toUpperCase())}</span>`;
+    if (L.d) return `<span class="lg dual" aria-hidden="true"><img class="ll" src="${L.l}" alt=""><img class="ld" src="${L.d}" alt=""></span>`;
+    return `<span class="lg" aria-hidden="true"><img src="${L.l}" alt=""></span>`;
+  };
+  const fmt = d => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  const fmtShort = d => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+  const leftTxt = n => n === 0 ? 'Closes today' : n === 1 ? '1 day left' : n + ' days left';
+  const sq = (ic, kind) => `<span class="sq k-${kind}">${icon(ic)}</span>`;
+
+  // Saved
   let saved = new Set();
   try { saved = new Set(JSON.parse(localStorage.getItem('so-saved') || '[]')); } catch (e) {}
-  const persist = () => { try { localStorage.setItem('so-saved', JSON.stringify([...saved])); } catch (e) {} };
-
-  const match = (it, skip) => {
-    const q = st.q.toLowerCase();
-    if (q && !(it.title + ' ' + it.org + ' ' + it.loc + ' ' + it.desc + ' ' + it.kind).toLowerCase().includes(q)) return false;
-    if (skip !== 'type' && st.type !== 'All' && it.kind !== st.type) return false;
-    if (st.modes.size && !st.modes.has(it.remote ? 'Remote' : it.mode || 'On-site')) return false;
-    if (st.fields.size && !st.fields.has(it.field)) return false;
-    if (st.paid && !it.paid) return false;
-    if (st.funded && !it.funded) return false;
-    if (st.soon && !it.soon) return false;
-    if (st.savedOnly && !saved.has(it.href)) return false;
-    return true;
-  };
-
-  // ---- Hiring strip ----
-  const byOrg = {}, rawOrg = {};
-  JOBS.forEach(j => { const o = clean(j.org); byOrg[o] = (byOrg[o] || 0) + 1; rawOrg[o] = j.org; });
-  $('#hiring').insertAdjacentHTML('beforeend', Object.entries(byOrg).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([o, n]) =>
-    `<button class="co" data-org="${esc(o)}">${logo(rawOrg[o])}${esc(o.replace(' Industries', ''))}<small>${n} ${n === 1 ? 'role' : 'roles'}</small></button>`).join(''));
-  $('#hiring').addEventListener('click', e => { const b = e.target.closest('.co'); if (!b) return; reset(); st.q = b.dataset.org; $('#rq').value = st.q; render(); jump(); });
-
-  // ---- Rail ----
-  const MODES = ['On-site', 'Hybrid', 'Remote'], FIELDS = ['Software', 'Engineering', 'Business'];
-  function opt(name, val, label, checked, n) {
-    return `<label class="opt"><input type="checkbox" data-f="${name}" value="${esc(val)}" ${checked ? 'checked' : ''}><span>${label}</span><small>${n}</small></label>`;
-  }
-  function renderRail() {
-    const base = ITEMS.filter(it => st.type === 'All' || it.kind === st.type);
-    const mk = it => it.remote ? 'Remote' : it.mode || 'On-site';
-    $('#fMode').innerHTML = MODES.map(m => opt('mode', m, m, st.modes.has(m), base.filter(it => mk(it) === m).length)).join('');
-    $('#fField').innerHTML = FIELDS.map(f => opt('field', f, f === 'Business' ? 'Business & sales' : f, st.fields.has(f), base.filter(it => it.field === f).length)).join('');
-    $('#fMore').innerHTML = opt('paid', 1, 'Paid or funded', st.paid, base.filter(it => it.paid).length) +
-      opt('funded', 1, 'Fully funded', st.funded, base.filter(it => it.funded).length) +
-      opt('soon', 1, 'Closes within 14 days', st.soon, base.filter(it => it.soon).length) +
-      opt('saved', 1, 'Saved only', st.savedOnly, base.filter(it => saved.has(it.href)).length);
-  }
-  $('#rail').addEventListener('change', e => {
-    const t = e.target; if (!t.dataset.f) return;
-    const f = t.dataset.f;
-    if (f === 'mode') t.checked ? st.modes.add(t.value) : st.modes.delete(t.value);
-    else if (f === 'field') t.checked ? st.fields.add(t.value) : st.fields.delete(t.value);
-    else if (f === 'paid') st.paid = t.checked; else if (f === 'funded') st.funded = t.checked;
-    else if (f === 'soon') st.soon = t.checked; else if (f === 'saved') st.savedOnly = t.checked;
-    st.all = false; render();
-  });
-  $('#rq').addEventListener('input', e => { st.q = e.target.value; st.all = false; render(); });
-  function reset() { st.q = ''; st.type = 'All'; st.modes.clear(); st.fields.clear(); st.paid = st.funded = st.soon = st.savedOnly = false; st.all = false; $('#rq').value = ''; }
-  $('#clearAll').onclick = () => { reset(); render(); };
-
-  // ---- Tabs ----
-  const TYPES = [['All', 'All'], ['Job', 'Jobs'], ['Internship', 'Internships'], ['Scholarship', 'Scholarships'], ['Fellowship', 'Fellowships'], ['Hackathon', 'Hackathons']];
-  function renderTabs() {
-    const base = ITEMS.filter(it => match(it, 'type'));
-    $('#tabs').innerHTML = TYPES.map(([v, l]) => `<button class="tab" role="tab" data-v="${v}" aria-selected="${st.type === v}">${l}<small>${v === 'All' ? base.length : base.filter(it => it.kind === v).length}</small></button>`).join('');
-  }
-  $('#tabs').onclick = e => { const b = e.target.closest('.tab'); if (b) { st.type = b.dataset.v; st.all = false; render(); } };
-  $('#sort').onchange = e => { st.sort = e.target.value; render(); };
-  $('#filtersBtn').onclick = () => $('#rail').classList.toggle('open');
-
-  // ---- List ----
-  const fmt = d => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
-  const KLBL = { Job: 'Job', Internship: 'Internship', Scholarship: 'Scholarship', Fellowship: 'Fellowship', Hackathon: 'Hackathon' };
-  function row(it) {
-    const org = clean(it.org);
-    const metaBits = [esc(org), esc(city(it.loc))];
-    if (it.kind === 'Job' && it.mode) metaBits.push(esc(it.mode));
-    if (it.salary) metaBits.push(`<span class="pay">${esc(pay(it.salary))}</span>`);
-    metaBits.push(it.due ? 'Apply by ' + fmt(it.due) : 'Rolling');
-    const isSaved = saved.has(it.href);
-    return `<article class="job">
-      ${logo(it.org)}
-      <div class="jb">
-        <a class="ttl" href="${esc(it.href)}" target="_blank" rel="noopener">${esc(it.kind === 'Job' ? it.title : clean(it.title))}</a>
-        <div class="meta">${metaBits.map(b => `<span class="mb">${b}</span>`).join('<span class="sep">·</span>')}</div>
-        <div class="badges"><span class="b">${KLBL[it.kind]}</span>${it.isNew ? '<span class="b new">New</span>' : ''}${it.soon ? `<span class="b due">${it.left === 0 ? 'Closes today' : it.left === 1 ? '1 day left' : it.left + ' days left'}</span>` : ''}</div>
-      </div>
-      <div class="acts">
-        <button class="btn save" data-save="${esc(it.href)}" aria-pressed="${isSaved}" aria-label="${isSaved ? 'Saved' : 'Save'}" title="${isSaved ? 'Saved' : 'Save'}"><svg class="i"><use href="#i-bm"/></svg></button>
-        <a class="btn btn-dark apply" href="${esc(it.href)}" target="_blank" rel="noopener">Apply</a>
-      </div>
-    </article>`;
-  }
-  function render() {
-    renderTabs(); renderRail();
-    let list = ITEMS.filter(it => match(it));
-    if (st.sort === 'due') list.sort((a, b) => (a.due && a.left >= 0 ? a.due : 9e15) - (b.due && b.left >= 0 ? b.due : 9e15));
-    else list.sort((a, b) => a.order - b.order);
-    const per = SMALL ? 6 : 10;
-    const shown = st.all ? list : list.slice(0, per);
-    $('#count').textContent = `${list.length} ${list.length === 1 ? 'result' : 'results'}`;
-    $('#list').innerHTML = shown.map(row).join('') || `<div class="empty"><b>No matches</b>Try removing a filter or searching a different word.</div>`;
-    $('#moreBtn').hidden = shown.length >= list.length;
-    $('#moreBtn').textContent = `Show ${list.length - shown.length} more`;
-    $('#savedCount').textContent = saved.size;
-  }
-  $('#list').addEventListener('click', e => {
+  const persist = () => { try { localStorage.setItem('so-saved', JSON.stringify([...saved])); } catch (e) {} $('#savedCount').textContent = saved.size; };
+  persist();
+  let toastT;
+  function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 1600); }
+  document.addEventListener('click', e => {
     const b = e.target.closest('[data-save]'); if (!b) return;
-    const h = b.dataset.save; saved.has(h) ? saved.delete(h) : saved.add(h); persist(); render();
+    e.preventDefault(); const s = b.dataset.save;
+    saved.has(s) ? saved.delete(s) : saved.add(s); persist(); toast(saved.has(s) ? 'Saved' : 'Removed from saved');
+    document.querySelectorAll(`[data-save="${s}"]`).forEach(x => x.setAttribute('aria-pressed', saved.has(s)));
+    if (location.hash === '#saved') route();
   });
-  $('#moreBtn').onclick = () => { st.all = true; render(); };
-  $('#savedLink').onclick = () => { reset(); st.savedOnly = true; render(); jump(); };
 
-  // ---- Hero ----
-  const jump = () => $('#board').scrollIntoView({ behavior: 'smooth' });
-  $('#heroSearch').addEventListener('submit', e => { e.preventDefault(); reset(); st.q = $('#q').value.trim(); st.type = $('#qType').value; $('#rq').value = st.q; render(); jump(); });
-  document.querySelectorAll('[data-type]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); reset(); st.type = a.dataset.type; render(); jump(); }));
-  document.querySelectorAll('[data-sg]').forEach(b => b.addEventListener('click', () => {
-    reset();
-    ({ paidIntern: () => { st.type = 'Internship'; st.paid = true; }, funded: () => { st.funded = true; }, software: () => { st.type = 'Job'; st.fields.add('Software'); },
-       remote: () => { st.modes.add('Remote'); }, closing: () => { st.soon = true; st.sort = 'due'; $('#sort').value = 'due'; } })[b.dataset.sg]();
-    render(); jump();
-  }));
-  $('#subForm').addEventListener('submit', e => { e.preventDefault(); $('#note').textContent = 'This is a preview, so nothing was sent. Subscribe on searchon.me.'; });
+  function row(it) {
+    const bits = [esc(clean(it.org)), esc(city(it.loc) || it.country)];
+    if (it.kind === 'Job' && it.mode) bits.push(esc(it.mode));
+    if (it.salary) bits.push(`<span class="pay">${esc(pay(it.salary))}</span>`);
+    bits.push(it.dueDate ? (it.closed ? 'Closed ' : 'Apply by ') + fmtShort(it.dueDate) : 'Rolling');
+    return `<article class="job">${logo(it.org, it.kind)}
+      <div class="jb"><a class="ttl" href="#l-${it.slug}">${esc(it.kind === 'Job' ? it.title : clean(it.title))}</a>
+        <div class="meta">${bits.map(b => `<span class="mb">${b}</span>`).join('<span class="sep">·</span>')}</div>
+        <div class="badges"><span class="b k-${it.kind}">${KINDS[it.kind].one}</span>${it.isNew ? '<span class="b new">New</span>' : ''}${it.soon ? `<span class="b due">${leftTxt(it.left)}</span>` : ''}</div></div>
+      <div class="acts"><button class="btn save" data-save="${it.slug}" aria-pressed="${saved.has(it.slug)}" aria-label="Save" title="Save">${icon('i-bm')}</button>
+        <a class="btn btn-blue apply" href="${esc(it.href)}" target="_blank" rel="noopener">Apply</a></div></article>`;
+  }
 
-  document.querySelectorAll('[data-count]').forEach(el => { const n = ITEMS.filter(it => it.kind === el.dataset.count).length; el.textContent = n + ' open now'; });
-  render();
+  function guessCountry() {
+    const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || '');
+    const map = [[/Karachi/, 'Pakistan'], [/London/, 'United Kingdom'], [/Toronto|Vancouver|Montreal|Halifax|Edmonton|Winnipeg/, 'Canada'], [/Shanghai|Chongqing|Urumqi/, 'China'], [/Riyadh/, 'Saudi Arabia'], [/^America\//, 'United States']];
+    for (const [rx, c] of map) if (rx.test(tz)) return c;
+    return null;
+  }
+
+  // Board
+  function board(opts) {
+    const fixed = opts.kind || null;
+    const st = { q: opts.q || '', type: fixed || opts.type || 'All', modes: new Set(opts.modes || []), fields: new Set(opts.fields || []), countries: new Set(),
+      paid: !!opts.paid, funded: !!opts.funded, soon: !!opts.soon, savedOnly: false, sort: opts.sort || 'new', all: false };
+    const id = 'b' + Math.random().toString(36).slice(2, 7);
+    const html = `<div id="${id}">
+      <div class="where">${icon('i-pin')}<span>Opportunities in</span><select data-r="home" aria-label="Your country">${COUNTRIES.map(c => `<option ${c === homeCountry ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select><span>are shown first.</span>
+        <button class="btn" data-r="detect">${icon('i-pin')}Detect my country</button></div>
+      <div class="board">
+      <aside class="rail" aria-label="Filters">
+        <label class="rail-search">${icon('i-search')}<input type="search" data-r="q" placeholder="Filter results" autocomplete="off" aria-label="Filter results" value="${esc(st.q)}"></label>
+        <div class="grp"><h3>Work mode</h3><div data-r="mode"></div></div>
+        ${!fixed || fixed === 'Job' ? '<div class="grp"><h3>Field</h3><div data-r="field"></div></div>' : ''}
+        <div class="grp"><h3>Country</h3><div data-r="country"></div></div>
+        <div class="grp" style="border:0;margin-bottom:6px"><h3>More</h3><div data-r="more"></div></div>
+        <button class="clear" data-r="clear">Clear all filters</button>
+      </aside>
+      <div class="results">
+        ${fixed ? '' : '<div class="tabs" data-r="tabs" role="tablist" aria-label="Type"></div>'}
+        <div class="res-head"><span data-r="count"></span><span style="display:flex;gap:8px;align-items:center"><button class="btn filters-btn" data-r="fbtn">${icon('i-filter')}Filters</button>
+          <select data-r="sort" aria-label="Sort"><option value="new">Newest</option><option value="due">Deadline</option></select></span></div>
+        <div class="list" data-r="list"></div>
+        <div class="more"><button class="btn" data-r="more-btn">Show more</button></div>
+      </div></div></div>`;
+    function mount() {
+      const root = document.getElementById(id); const R = n => root.querySelector(`[data-r="${n}"]`);
+      R('sort').value = st.sort;
+      const match = (it, skip) => {
+        const q = st.q.toLowerCase();
+        if (q && !(it.title + ' ' + it.org + ' ' + it.loc + ' ' + it.desc + ' ' + it.kind).toLowerCase().includes(q)) return false;
+        if (skip !== 'type' && st.type !== 'All' && it.kind !== st.type) return false;
+        if (skip !== 'mode' && st.modes.size && !st.modes.has(it.wm)) return false;
+        if (skip !== 'field' && st.fields.size && !st.fields.has(it.field)) return false;
+        if (skip !== 'country' && st.countries.size && !st.countries.has(it.country)) return false;
+        if (st.paid && !it.paid) return false;
+        if (st.funded && !it.funded) return false;
+        if (st.soon && !it.soon) return false;
+        if (st.savedOnly && !saved.has(it.slug)) return false;
+        return true;
+      };
+      const opt = (name, val, label, checked, n) => `<label class="opt"><input type="checkbox" data-f="${name}" value="${esc(val)}" ${checked ? 'checked' : ''}><span>${label}</span><small>${n}</small></label>`;
+      function render() {
+        const inType = ITEMS.filter(it => st.type === 'All' || it.kind === st.type);
+        R('mode').innerHTML = ['On-site', 'Hybrid', 'Remote'].map(m => opt('mode', m, m, st.modes.has(m), ITEMS.filter(it => match(it, 'mode') && it.wm === m).length)).join('');
+        if (R('field')) R('field').innerHTML = [['Software', 'Software'], ['Engineering', 'Engineering'], ['Business', 'Business & sales']].map(([v, l]) => opt('field', v, l, st.fields.has(v), ITEMS.filter(it => match(it, 'field') && it.field === v).length)).join('');
+        R('country').innerHTML = COUNTRIES.filter(c => inType.some(it => it.country === c)).map(c => opt('country', c, c, st.countries.has(c), ITEMS.filter(it => match(it, 'country') && it.country === c).length)).join('');
+        R('more').innerHTML = opt('paid', 1, 'Paid or funded', st.paid, inType.filter(it => it.paid).length) + opt('funded', 1, 'Fully funded', st.funded, inType.filter(it => it.funded).length) +
+          opt('soon', 1, 'Closes within 14 days', st.soon, inType.filter(it => it.soon).length) + opt('saved', 1, 'Saved only', st.savedOnly, inType.filter(it => saved.has(it.slug)).length);
+        if (R('tabs')) {
+          const base = ITEMS.filter(it => match(it, 'type'));
+          R('tabs').innerHTML = [['All', 'All'], ...Object.entries(KINDS).map(([k, v]) => [k, v.label])].map(([v, l]) =>
+            `<button class="tab" role="tab" data-v="${v}" aria-selected="${st.type === v}">${l}<small>${v === 'All' ? base.length : base.filter(it => it.kind === v).length}</small></button>`).join('');
+        }
+        let list = ITEMS.filter(it => match(it));
+        const home = it => it.country === homeCountry ? 0 : 1;
+        if (st.sort === 'due') list.sort((a, b) => ((a.dueDate && !a.closed) ? a.dueDate : 9e15) - ((b.dueDate && !b.closed) ? b.dueDate : 9e15));
+        else list.sort((a, b) => home(a) - home(b) || a.order - b.order);
+        const per = small() ? 8 : 12;
+        const shown = st.all ? list : list.slice(0, per);
+        R('count').textContent = `${list.length} ${list.length === 1 ? 'result' : 'results'}`;
+        R('list').innerHTML = shown.map(row).join('') || `<div class="empty"><b>No matches</b>Try removing a filter or searching a different word.<br><button class="btn" data-r="clear2">Clear filters</button></div>`;
+        const c2 = R('clear2'); if (c2) c2.onclick = () => { reset(); render(); };
+        R('more-btn').hidden = shown.length >= list.length;
+        R('more-btn').textContent = `Show ${list.length - shown.length} more`;
+      }
+      function reset() { st.q = ''; if (!fixed) st.type = 'All'; st.modes.clear(); st.fields.clear(); st.countries.clear(); st.paid = st.funded = st.soon = st.savedOnly = false; st.all = false; R('q').value = ''; }
+      root.querySelector('.rail').addEventListener('change', e => {
+        const t = e.target, f = t.dataset.f; if (!f) return;
+        const set = { mode: st.modes, field: st.fields, country: st.countries }[f];
+        if (set) t.checked ? set.add(t.value) : set.delete(t.value); else if (f === 'saved') st.savedOnly = t.checked; else st[f] = t.checked;
+        st.all = false; render();
+      });
+      R('q').addEventListener('input', e => { st.q = e.target.value; st.all = false; render(); });
+      R('clear').onclick = () => { reset(); render(); };
+      if (R('tabs')) R('tabs').onclick = e => { const b = e.target.closest('.tab'); if (b) { st.type = b.dataset.v; st.all = false; render(); } };
+      R('sort').onchange = e => { st.sort = e.target.value; render(); };
+      R('fbtn').onclick = () => root.querySelector('.rail').classList.toggle('open');
+      R('more-btn').onclick = () => { st.all = true; render(); };
+      const setHome = c => { homeCountry = c; R('home').value = c; try { localStorage.setItem('so-country', c); } catch (e) {} render(); };
+      R('home').onchange = e => setHome(e.target.value);
+      R('detect').onclick = () => { const c = guessCountry(); if (c && COUNTRIES.includes(c)) { setHome(c); toast('Showing ' + c + ' first'); } else toast('Could not detect your country. Pick it from the list.'); };
+      render();
+    }
+    return { html, mount };
+  }
+
+  const head = (ic, kind, title, sub, link) => `<div class="s-head"><div class="sh">${sq(ic, kind)}<div><h2>${title}</h2>${sub ? `<p>${sub}</p>` : ''}</div></div>${link || ''}</div>`;
+  const guideIcon = g => /Scholar/.test(g.cat) ? 'i-cap' : /Research/.test(g.cat) ? 'i-file' : /Thesis/.test(g.cat) ? 'i-book' : /Final Year/.test(g.cat) ? 'i-bulb' : /Internship/.test(g.cat) ? 'i-flask' : /scam/i.test(g.title) ? 'i-shield' : /interview/i.test(g.title) ? 'i-chat' : /government/i.test(g.title) ? 'i-home' : 'i-user';
+  const guideKind = g => /Scholar/.test(g.cat) ? 'Scholarship' : /Research/.test(g.cat) ? 'Paper' : /Thesis|Final Year/.test(g.cat) ? 'Fellowship' : /Internship/.test(g.cat) ? 'Internship' : 'Job';
+  const fypIcon = f => /Electrical|Mechanical|Petroleum|Civil|Chemical/.test(f.field) ? 'i-bolt' : /Business/.test(f.field) ? 'i-chart' : /Computer|Artificial/.test(f.field) ? 'i-code' : /Architecture/.test(f.field) ? 'i-home' : /Social/.test(f.field) ? 'i-user' : 'i-flask';
+  const lvlKind = l => l === 'Beginner' ? 'Certification' : l === 'Advanced' ? 'Hackathon' : 'Scholarship';
+  const guideCard = (g, long) => `<a class="card" href="#g-${g.slug}">${sq(guideIcon(g), guideKind(g))}<span><b>${esc(g.title.split(':')[0])}</b><small>${esc(g.cat)} · ${esc(g.read)}</small>${long ? `<p>${esc(g.summary)}</p>` : ''}</span></a>`;
+  const fypCard = (f, long) => `<a class="card" href="#f-${f.slug}">${sq(fypIcon(f), lvlKind(f.level))}<span><b>${esc(f.title)}</b><small>${esc(f.field.replace(/\s*\(.*\)/, ''))} · ${esc(f.level)}</small>${long ? `<p>${esc(f.summary)}</p>` : ''}</span></a>`;
+  const TOPICS = [['Internships & jobs', 'Internship'], ['Scholarships & MS/PhD admissions', 'Scholarship'], ['Calls for papers & research', 'Paper'], ['New kits, templates & courses', 'Hackathon']];
+  const trustAndNews = () => `<section class="s"><div class="trust">
+      <div class="tr">${sq('i-unlock', 'Internship')}<span><b>Free to read</b><p>Listings, guides and project ideas cost nothing.</p></span></div>
+      <div class="tr">${sq('i-link', 'Job')}<span><b>Official sources</b><p>Every listing links to the organiser's own site.</p></span></div>
+      <div class="tr">${sq('i-shield', 'Hackathon')}<span><b>No sign-in needed</b><p>Browse everything without an account.</p></span></div></div>
+    <div class="news"><div>${sq('i-mail', 'Job')}<h2 style="margin-top:14px">Get <em>New this week</em> by email</h2><p class="ns">One email a week with the best new opportunities. Pick the topics you care about.</p></div>
+      <form data-sub><div class="topics">${TOPICS.map(([t, k], i) => `<label class="topic k-${k}"><input type="checkbox" ${i < 2 ? 'checked' : ''}> ${t}</label>`).join('')}</div>
+        <div class="news-in"><input class="inp" placeholder="Your name (optional)" aria-label="Your name"><input class="inp" type="email" required placeholder="you@example.com" aria-label="Email address"></div>
+        <label class="consent"><input type="checkbox" required> I agree to receive the weekly email and can unsubscribe at any time.</label>
+        <button class="btn btn-blue btn-lg" type="submit" style="margin-top:12px;width:100%">Subscribe</button><p class="note" aria-live="polite"></p></form></div></section>`;
+  document.addEventListener('submit', e => { if (!e.target.matches('[data-sub]')) return; e.preventDefault(); e.target.querySelector('.note').textContent = 'Preview only: nothing was sent. Subscribe on searchon.me.'; });
+
+  const VIEWS = [['Pakistan', 5980], ['United States', 592], ['Belgium', 285], ['United Kingdom', 257], ['India', 107], ['Canada', 106]];
+  function home() {
+    const jobs = ITEMS.filter(i => i.kind === 'Job');
+    const byOrg = {}; jobs.forEach(j => { const o = clean(j.org); (byOrg[o] = byOrg[o] || { n: 0, raw: j.org }).n++; });
+    const hiring = Object.entries(byOrg).sort((a, b) => b[1].n - a[1].n).slice(0, 8);
+    const soon = ITEMS.filter(i => i.soon).sort((a, b) => a.dueDate - b.dueDate).slice(0, 4);
+    const B = board({});
+    app.innerHTML = `<div class="home">
+      <div class="wrap"><header class="hero">
+        <a href="#opportunities" class="pill"><b>825 new</b>opportunities added this week</a>
+        <h1>Your dream job, internship,<br>scholarship and hackathon <em>in one place</em></h1>
+        <p class="sub">Curated opportunities, final-year project ideas and practical guides for students and fresh graduates of every university. Free to read, always.</p>
+        <form class="search" id="heroSearch" role="search">
+          <label class="what">${icon('i-search')}<input id="q" type="search" placeholder="Role, company or keyword" autocomplete="off" aria-label="Keyword"></label>
+          <label class="type"><select id="qType" aria-label="Type"><option value="All">All types</option>${Object.entries(KINDS).map(([k, v]) => `<option value="${k}">${v.label}</option>`).join('')}</select>${icon('i-down')}</label>
+          <button class="btn btn-blue" type="submit">Search</button>
+        </form>
+        <div class="suggest">
+          <button class="sg k-Internship" data-sg="paidIntern"><span class="d"></span>Paid internships</button><button class="sg k-Scholarship" data-sg="funded"><span class="d"></span>Fully funded</button>
+          <button class="sg k-Job" data-sg="software"><span class="d"></span>Software jobs</button><button class="sg k-Fellowship" data-sg="remote"><span class="d"></span>Remote</button><button class="sg k-Hackathon" data-sg="closing"><span class="d"></span>Closing this week</button>
+        </div>
+        <div class="hstats">
+          <div class="hs k-Job"><span class="ic">${icon('i-brief')}</span><span><b>1,414</b><small>open listings</small></span></div>
+          <div class="hs k-Hackathon"><span class="ic">${icon('i-book')}</span><span><b>13</b><small>free guides</small></span></div>
+          <div class="hs k-Scholarship"><span class="ic" style="background:var(--yellow-solid)">${icon('i-bulb')}</span><span><b>17</b><small>FYP ideas</small></span></div>
+          <div class="hs k-Internship"><span class="ic">${icon('i-globe')}</span><span><b>127</b><small>countries reading</small></span></div>
+        </div>
+      </header></div>
+      <div class="hiring"><div class="wrap"><span class="lbl">Hiring now</span>${hiring.map(([o, v]) => `<button class="co" data-org="${esc(o)}">${logo(v.raw)}${esc(o.replace(' Industries', ''))}<small>${v.n} ${v.n === 1 ? 'role' : 'roles'}</small></button>`).join('')}</div></div>
+      <div class="wrap">
+        <section class="s">${head('i-search', 'Job', 'What are you <em>looking for?</em>', 'Pick a category to see what is open right now.', '')}
+          <div class="cats">${Object.entries(KINDS).map(([k, v]) => `<a class="cat" href="#${v.route}">${sq(v.icon, k)}<span><b>${v.label}</b><small>${ITEMS.filter(i => i.kind === k).length} open · ${v.sub}</small></span></a>`).join('')}
+          <a class="cat" href="#fyp">${sq('i-bulb', 'Scholarship')}<span><b>FYP ideas</b><small>${FYP.length} scoped projects</small></span></a></div></section>
+        <section class="s"><div class="duo">
+          <div class="bluecard"><h2>Don't miss <em>these</em></h2><p class="bc-sub">Closing in the next two weeks.</p>
+            ${soon.map(i => `<a class="bc-row" href="#l-${i.slug}">${logo(i.org, i.kind)}<span style="min-width:0"><b>${esc(clean(i.title))}</b><small>${KINDS[i.kind].one} · ${esc(clean(i.org))}</small></span><span class="days">${leftTxt(i.left)}</span></a>`).join('')}</div>
+          <div class="panel"><h3>${icon('i-eye')} Page views <span>127 countries</span></h3>
+            <div class="views"><div><b>8,805</b><small>all time</small></div><div><b>384</b><small>today</small></div></div>
+            ${VIEWS.map(([c, n]) => `<div class="bar-row"><span class="c">${c}</span><span class="bar"><i style="width:${Math.max(2, n / 5980 * 100)}%"></i></span><span class="n">${n.toLocaleString()}</span></div>`).join('')}</div>
+        </div></section>
+        <section class="s" id="board">${head('i-bolt', 'Job', 'Opportunities <em>open now</em>', 'Internships, scholarships, fellowships, jobs and calls for papers. Updated 28 Nov 2026.', '<a href="#opportunities">See all</a>')}</section>
+      </div>
+      <div class="wrap" id="boardMount">${B.html}</div>
+      <div class="wrap">
+        <section class="s">${head('i-book', 'Hackathon', 'Learn: <em>guides</em>', 'Short guides for Pakistani students on jobs, scholarships, theses and research.', '<a href="#guides">All guides</a>')}<div class="grid">${GUIDES.slice(0, 6).map(g => guideCard(g)).join('')}</div></section>
+        <section class="s">${head('i-bulb', 'Scholarship', 'Build: <em>final-year projects</em>', 'Scoped ideas with a field and difficulty, ready to pitch to your supervisor.', '<a href="#fyp">All ideas</a>')}<div class="grid">${FYP.slice(0, 6).map(f => fypCard(f)).join('')}</div></section>
+        ${trustAndNews()}
+      </div></div>`;
+    B.mount();
+    const remount = opts => { const nb = board(opts); $('#boardMount').innerHTML = nb.html; nb.mount(); $('#board').scrollIntoView({ behavior: 'smooth' }); };
+    $('#heroSearch').addEventListener('submit', e => { e.preventDefault(); remount({ q: $('#q').value.trim(), type: $('#qType').value }); });
+    document.querySelectorAll('[data-sg]').forEach(b => b.addEventListener('click', () => remount({
+      paidIntern: { type: 'Internship', paid: true }, funded: { funded: true }, software: { type: 'Job', fields: ['Software'] }, remote: { modes: ['Remote'] }, closing: { soon: true, sort: 'due' } }[b.dataset.sg])));
+    document.querySelectorAll('.co').forEach(b => b.addEventListener('click', () => remount({ q: b.dataset.org })));
+  }
+
+  function pageHead(crumb, ic, kind, title, text) {
+    return `<div class="page-head"><div class="crumbs"><a href="#home">Home</a>/${crumb}</div><div class="ph-row">${sq(ic, kind)}<div><h1>${title}</h1><p>${text}</p></div></div></div>`;
+  }
+  function listPage(kind) {
+    const K = kind === 'All' ? { label: 'All opportunities', icon: 'i-bolt', blurb: 'Every listing in one place: jobs, internships, scholarships, fellowships, hackathons, calls for papers and certifications.' } : KINDS[kind];
+    const n = kind === 'All' ? ITEMS.length : ITEMS.filter(i => i.kind === kind).length;
+    const B = board(kind === 'All' ? {} : { kind });
+    app.innerHTML = `<div class="wrap">${pageHead(`<span>${K.label}</span>`, K.icon, kind === 'All' ? 'Job' : kind, K.label, `${K.blurb} <b>${n} open now.</b>`)}${B.html}${trustAndNews()}</div>`;
+    B.mount();
+  }
+
+  function detail(slug) {
+    const it = BY_SLUG[slug]; if (!it) return notFound();
+    const K = KINDS[it.kind];
+    const similar = ITEMS.filter(x => x.kind === it.kind && x.slug !== it.slug && !x.closed).slice(0, 5);
+    const facts = [['Type', K.one], ['Organisation', esc(it.org)], ['Location', esc(it.loc || it.country)], ['Work mode', esc(it.wm)],
+      ...(it.salary ? [[it.kind === 'Job' ? 'Pay' : 'Funding', esc(pay(it.salary))]] : []), ['Deadline', it.dueDate ? fmt(it.dueDate) : 'Rolling, see official site']];
+    const prep = { Job: ['A one-page CV tailored to this role', 'A short cover letter on why you fit', 'Links to projects, GitHub or a portfolio'],
+      Internship: ['A one-page CV with your coursework and projects', 'A transcript, if the program asks for one', 'A short statement on what you want to learn'],
+      Scholarship: ['Transcripts and degree certificates', 'English test scores (IELTS, TOEFL or Duolingo) if required', 'A statement of purpose and two or three recommendation letters'],
+      Fellowship: ['A CV and a personal statement', 'Writing samples or project summaries', 'Recommendation letters, if requested'],
+      Hackathon: ['A team, or register solo and join one', 'A laptop and the tools you plan to use', 'A short list of ideas'],
+      Paper: ['A paper that fits the scope', 'The required template (often IEEE or Springer)', 'Author details and an abstract'],
+      Certification: ['Proof of eligibility (age, residence or student status)', 'A short application or statement', 'Time for the full schedule'] }[it.kind];
+    app.innerHTML = `<div class="wrap">
+      <div class="page-head" style="padding-bottom:6px"><div class="crumbs"><a href="#home">Home</a>/<a href="#${K.route}">${K.label}</a>/<span>${esc(clean(it.title)).slice(0, 48)}${clean(it.title).length > 48 ? '…' : ''}</span></div></div>
+      <div class="d-head">${logo(it.org, it.kind)}<div style="min-width:0"><h1>${esc(it.title)}</h1>
+        <div class="meta">${esc(it.org)} · ${esc(it.loc || it.country)}${it.mode ? ' · ' + esc(it.mode) : ''}</div>
+        <div class="badges"><span class="b k-${it.kind}">${K.one}</span>${it.isNew ? '<span class="b new">New</span>' : ''}${it.soon ? `<span class="b due">${leftTxt(it.left)}</span>` : ''}${it.closed ? '<span class="b plain">Closed</span>' : ''}${it.funded ? '<span class="b k-Scholarship">Fully funded</span>' : ''}</div></div></div>
+      <div class="detail" style="margin-top:14px">
+        <div class="prose"><h2>Overview</h2><p>${esc(it.desc)}</p>
+          <h2>Key details</h2><dl class="facts">${facts.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>
+          <h2>What to prepare</h2><ul>${prep.map(p => `<li>${p}</li>`).join('')}</ul>
+          <h2>How to apply</h2><div class="steps"><div class="step">Read the full listing on the official site and check every eligibility rule.</div>
+            <div class="step">Prepare documents early, especially anything that needs a referee.</div>
+            <div class="step">Apply on the official site before ${it.dueDate ? fmt(it.dueDate) : 'the deadline'} and keep a copy.</div></div>
+          <div class="note-box">${icon('i-shield')}<span>SearchOn never charges to apply. If anyone asks for a fee or your documents before an offer, read <a class="lnk" href="#g-spot-fake-job-adverts-and-scholarship-scams">how to spot scams</a>.</span></div></div>
+        <aside class="side">
+          <div class="box"><h3>Deadline</h3><div class="deadline">${it.dueDate ? fmt(it.dueDate) : 'Rolling'}</div><small>${it.dueDate ? (it.closed ? 'This listing has closed' : leftTxt(it.left)) : 'Applications reviewed as they arrive'}</small>
+            <div class="btn-row"><a class="btn btn-blue btn-lg" href="${esc(it.href)}" target="_blank" rel="noopener">Apply on official site ${icon('i-out')}</a>
+            <button class="btn btn-lg save" data-save="${it.slug}" aria-pressed="${saved.has(it.slug)}" aria-label="Save" style="width:42px">${icon('i-bm')}</button></div>
+            <button class="btn" id="copyLink" style="width:100%;margin-top:8px">${icon('i-link')}Copy link</button></div>
+          ${similar.length ? `<div class="box"><h3>Similar ${K.label.toLowerCase()}</h3>${similar.map(s => `<a class="mini" href="#l-${s.slug}">${logo(s.org, s.kind)}<span style="min-width:0"><b>${esc(clean(s.title))}</b><small>${esc(clean(s.org))}${s.dueDate ? ' · ' + fmtShort(s.dueDate) : ''}</small></span></a>`).join('')}</div>` : ''}
+        </aside></div></div>`;
+    $('#copyLink').onclick = () => { const url = location.href; (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => toast('Link copied'), () => toast(url)); };
+  }
+
+  const GUIDE_BODY = {
+    'government-jobs-in-pakistan-nts-pts-fpsc-ppsc': [['Who recruits for what', ['FPSC fills federal posts from BS-16 upward and runs the CSS exam.', 'Provincial commissions (PPSC, SPSC, KPPSC, BPSC) recruit for provincial departments.', 'Testing services such as NTS and PTS run written tests on behalf of departments.']], ['Before you apply', ['Check domicile, age limit and quota rules in the advert.', 'Keep attested copies of your CNIC, degrees and domicile ready.', 'Pay fees only through the bank challan or official portal named in the advert.']], ['A four-week test plan', ['Week 1: the syllabus and five years of past papers.', 'Week 2: English and general knowledge.', 'Week 3: your subject paper.', 'Week 4: timed mock tests and revision.']]],
+    'spot-fake-job-adverts-and-scholarship-scams': [['Warning signs', ['You are asked to pay a processing, visa or training fee.', 'The offer arrives without any interview or test.', 'Contact happens only on WhatsApp or a free email address.', 'You are pushed to decide within hours.']], ['Verify in minutes', ['Find the opportunity on the organisation\'s own website.', 'Search the organisation name with the word "scam".', 'Never send CNIC or passport scans before you have verified the offer.']], ['If it already happened', ['Stop replying and keep screenshots.', 'Tell your bank immediately if you paid anything.', 'Report it to the national cybercrime authority.']]],
+    'job-interview-preparation-for-fresh-graduates': [['The seven days', ['Day 1: research the company and recent news.', 'Day 2: write and rehearse a 60-second introduction.', 'Day 3: turn two projects into short stories with a clear result.', 'Day 4: revise the technical basics of your field.', 'Day 5: prepare three questions to ask them.', 'Day 6: do a full mock interview with a friend.', 'Day 7: test your camera, microphone and internet, then rest.']]],
+    'fully-funded-scholarships-abroad-for-pakistani-students': [['Choosing where to apply', ['Fully funded means tuition plus a living stipend; check what is covered.', 'Compare living costs, not just tuition.', 'Shortlist eight to twelve programs across two or three countries.']], ['Documents you will need', ['Transcripts and degree certificates, with HEC attestation where asked.', 'IELTS, TOEFL or Duolingo scores.', 'A statement of purpose and two or three recommendation letters.']]],
+    'write-a-statement-of-purpose-that-gets-you-admitted': [['A structure that works', ['Open with the question that drives you.', 'Show your academic background through one or two concrete examples.', 'Describe a project or research experience and what you learned.', 'Explain why this program, naming faculty or courses.', 'Close with your goals after graduating.']], ['Common mistakes', ['Repeating your CV line by line.', 'Generic praise for the university.', 'Going past the word limit.']]],
+    'linkedin-profile-for-students-step-by-step': [['Profile basics', ['A clear photo with a plain background.', 'A headline that says what you study and want, not just "Student".', 'An About section of three short paragraphs.']], ['Show your work', ['Add projects with a one-line result each.', 'List 10 to 15 relevant skills.', 'Post once a week about something you built or learned.']]],
+    'write-a-cv-that-gets-shortlisted': [['Layout', ['One page for fresh graduates.', 'Education, projects, experience, skills, in that order.', 'A plain single-column design that tracking systems can read.']], ['Bullet formula', ['Start with an action verb, say what you did, end with the result.', 'Use numbers wherever you can.', 'Cut anything that does not support the job you want.']]],
+    'how-to-find-and-land-an-internship-in-pakistan': [['Where to look', ['Your university career office and alumni groups.', 'Company career pages and LinkedIn.', 'SearchOn listings filtered by Internship.']], ['When and how', ['Summer programs often open in January to March.', 'Send short, specific emails to managers, not just HR.', 'Follow up once after a week.']]],
+    'write-a-final-year-project-proposal-your-committee-will-approve': [['What to include', ['A clear problem statement and why it matters.', 'Three or four measurable objectives.', 'A short literature review.', 'Methodology, timeline and resources.']], ['Tips', ['Keep the scope small enough to finish in two semesters.', 'Show an early result if you can.']]],
+    'structure-your-thesis-chapter-by-chapter': [['A standard outline', ['Chapter 1: introduction, problem and objectives.', 'Chapter 2: literature review.', 'Chapter 3: methodology.', 'Chapter 4: results and discussion.', 'Chapter 5: conclusion and future work.']]],
+    'publish-your-first-paper-choosing-the-right-journal-or-conference': [['Choosing a venue', ['Match the scope and recent papers to your topic.', 'Check indexing (Scopus or Web of Science) and HEC recognition.', 'Avoid venues that promise acceptance in days for a fee.']], ['Before submitting', ['Use the venue\'s template exactly.', 'Ask a supervisor or senior to read it once.']]],
+    'respond-to-reviewer-comments-without-losing-your-paper': [['The response letter', ['Thank the reviewers briefly.', 'Answer every comment in a table: comment, response, change made.', 'Point to page and line numbers.', 'Disagree politely, with evidence.']]],
+    'planning-for-ms-or-phd-abroad-a-12-month-timeline': [['Month by month', ['12 to 10 months before: shortlist programs and book GRE or IELTS.', '9 to 7 months: contact supervisors and draft your SOP.', '6 to 4 months: request recommendations and apply.', '3 to 1 months: compare offers, arrange funding and apply for a visa.']]]
+  };
+  function guides() {
+    const cats = [...new Set(GUIDES.map(g => g.cat))];
+    app.innerHTML = `<div class="wrap">${pageHead('<span>Guides</span>', 'i-book', 'Hackathon', 'Guides', `Short, practical guides on jobs, scholarships, theses and research. ${GUIDES.length} guides, free to read.`)}
+      <div class="filters tabs" id="gf"><button class="tab" data-c="All" aria-selected="true">All<small>${GUIDES.length}</small></button>${cats.map(c => `<button class="tab" data-c="${esc(c)}" aria-selected="false">${esc(c)}<small>${GUIDES.filter(g => g.cat === c).length}</small></button>`).join('')}</div>
+      <div class="grid" id="gg"></div>${trustAndNews()}</div>`;
+    const draw = c => { $('#gg').innerHTML = GUIDES.filter(g => c === 'All' || g.cat === c).map(g => guideCard(g, true)).join(''); };
+    $('#gf').onclick = e => { const b = e.target.closest('.tab'); if (!b) return; $('#gf').querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', x === b)); draw(b.dataset.c); };
+    draw('All');
+  }
+  function guide(slug) {
+    const g = GUIDES.find(x => x.slug === slug); if (!g) return notFound();
+    const body = GUIDE_BODY[slug] || [];
+    const more = GUIDES.filter(x => x.slug !== slug && x.cat === g.cat).concat(GUIDES.filter(x => x.cat !== g.cat)).slice(0, 3);
+    app.innerHTML = `<div class="wrap"><div class="page-head" style="padding-bottom:6px"><div class="crumbs"><a href="#home">Home</a>/<a href="#guides">Guides</a>/<span>${esc(g.cat)}</span></div></div>
+      <article class="article"><div class="prose"><span class="b k-${guideKind(g)}">${esc(g.cat)}</span><h1 style="font-size:clamp(28px,4vw,40px);line-height:1.12;margin-top:12px">${esc(g.title)}</h1>
+        <p class="lede">${esc(g.summary)}</p><p style="color:var(--faint);font-size:13px;margin-top:12px;display:flex;gap:6px;align-items:center">${icon('i-clock')}${esc(g.read)} · SearchOn guides</p>
+        ${body.map(([h, items]) => `<h2>${esc(h)}</h2><ul>${items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>`).join('')}
+        <div class="note-box">${icon('i-info')}<span>This is a short preview. <a class="lnk" href="${esc(g.href)}" target="_blank" rel="noopener">Read the full guide on searchon.me</a>.</span></div></div></article>
+      <section class="s">${head('i-book', 'Hackathon', 'Keep <em>reading</em>', '', '')}<div class="grid">${more.map(m => guideCard(m)).join('')}</div></section></div>`;
+  }
+  function fyp() {
+    const fields = [...new Set(FYP.map(f => f.field.replace(/\s*\(.*\)/, '')))].sort();
+    app.innerHTML = `<div class="wrap">${pageHead('<span>FYP ideas</span>', 'i-bulb', 'Scholarship', 'Final-year project ideas', 'Scoped, realistic projects across engineering, sciences, business and design. Pick a level and field.')}
+      <div class="filters"><div class="tabs" id="fl">${['All', 'Beginner', 'Intermediate', 'Advanced'].map(l => `<button class="tab" data-l="${l}" aria-selected="${l === 'All'}">${l}</button>`).join('')}</div>
+      <select id="ff" class="btn" aria-label="Field"><option value="All">All fields</option>${fields.map(f => `<option>${esc(f)}</option>`).join('')}</select></div>
+      <div class="grid" id="fg"></div>${trustAndNews()}</div>`;
+    let L = 'All', F = 'All';
+    const draw = () => { const l = FYP.filter(f => (L === 'All' || f.level === L) && (F === 'All' || f.field.startsWith(F)));
+      $('#fg').innerHTML = l.map(f => fypCard(f, true)).join('') || '<div class="empty"><b>No ideas match</b>Try another level or field.</div>'; };
+    $('#fl').onclick = e => { const b = e.target.closest('.tab'); if (!b) return; L = b.dataset.l; $('#fl').querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', x === b)); draw(); };
+    $('#ff').onchange = e => { F = e.target.value; draw(); };
+    draw();
+  }
+  function fypDetail(slug) {
+    const f = FYP.find(x => x.slug === slug); if (!f) return notFound();
+    const fld = f.field.replace(/\s*\(.*\)/, '');
+    const skills = /Computer|Artificial/.test(fld) ? ['Python', 'Data cleaning', 'Model evaluation', 'Technical writing'] : /Electrical/.test(fld) ? ['Circuit design', 'Microcontrollers or MATLAB', 'Data logging', 'Testing and calibration']
+      : /Mechanical|Petroleum|Civil|Chemical/.test(fld) ? ['Experimental design', 'MATLAB or Python', 'Data analysis', 'Lab safety'] : /Business|Social/.test(fld) ? ['Survey design', 'Sampling', 'SPSS, R or Excel', 'Report writing']
+      : /Architecture/.test(fld) ? ['Site analysis', 'CAD and modelling', 'Material research', 'Presentation boards'] : ['Lab methods', 'Sampling', 'Statistics', 'Report writing'];
+    const more = FYP.filter(x => x.slug !== slug && x.field === f.field).concat(FYP.filter(x => x.field !== f.field)).slice(0, 4);
+    app.innerHTML = `<div class="wrap"><div class="page-head" style="padding-bottom:6px"><div class="crumbs"><a href="#home">Home</a>/<a href="#fyp">FYP ideas</a>/<span>${esc(fld)}</span></div></div>
+      <div class="detail"><article class="prose"><div class="badges" style="margin:0 0 12px"><span class="b k-Job">${esc(fld)}</span><span class="b k-${lvlKind(f.level)}">${esc(f.level)}</span></div>
+        <h1 style="font-size:clamp(26px,3.6vw,38px);line-height:1.12">${esc(f.title)}</h1><p class="lede">${esc(f.summary)}</p>
+        <h2>Suggested milestones</h2><div class="steps"><div class="step">Proposal and literature review (weeks 1 to 4).</div><div class="step">Data collection, design or setup (weeks 5 to 10).</div>
+          <div class="step">Build, run experiments and iterate (weeks 11 to 20).</div><div class="step">Evaluation, write-up and presentation (weeks 21 to 28).</div></div>
+        <h2>Skills you will use</h2><ul>${skills.map(s => `<li>${s}</li>`).join('')}</ul>
+        <div class="note-box">${icon('i-info')}<span>Milestones and skills are sample guidance. <a class="lnk" href="${esc(f.href)}" target="_blank" rel="noopener">See the full idea on searchon.me</a>.</span></div></article>
+      <aside class="side"><div class="box"><h3>Next step</h3><p style="color:var(--muted);font-size:14px">Turn this idea into a proposal your committee will approve.</p>
+        <a class="btn btn-blue btn-lg" style="width:100%;margin-top:12px" href="#g-write-a-final-year-project-proposal-your-committee-will-approve">Read the proposal guide</a></div>
+        <div class="box"><h3>More ideas</h3>${more.map(m => `<a class="mini" href="#f-${m.slug}">${sq(fypIcon(m), lvlKind(m.level))}<span style="min-width:0"><b>${esc(m.title)}</b><small>${esc(m.level)}</small></span></a>`).join('')}</div></aside></div></div>`;
+  }
+  function savedPage() {
+    const list = ITEMS.filter(i => saved.has(i.slug));
+    app.innerHTML = `<div class="wrap">${pageHead('<span>Saved</span>', 'i-bm', 'Job', 'Saved', `Listings you bookmarked on this device. ${list.length} saved.`)}
+      <div class="list" style="margin-top:16px">${list.map(row).join('') || `<div class="empty"><b>Nothing saved yet</b>Tap the bookmark on any listing to keep it here.<br><a class="btn btn-blue" href="#opportunities">Browse opportunities</a></div>`}</div></div>`;
+  }
+  function validate(form) {
+    let ok = true;
+    form.querySelectorAll('[required]').forEach(inp => {
+      const bad = !inp.value.trim() || (inp.type === 'email' && !/^\S+@\S+\.\S+$/.test(inp.value)) || (inp.type === 'url' && !/^https?:\/\/\S+\.\S+/.test(inp.value));
+      const er = inp.parentElement.querySelector('.err'); if (er) er.textContent = bad ? (inp.type === 'email' ? 'Enter a valid email.' : inp.type === 'url' ? 'Enter a full link starting with https://' : 'This field is required.') : '';
+      if (bad) ok = false;
+    });
+    return ok;
+  }
+  function post() {
+    app.innerHTML = `<div class="wrap">${pageHead('<span>Post a job</span>', 'i-plus', 'Internship', 'Post an opportunity', 'Reach students and fresh graduates. Posting is free; every listing is checked before it goes live.')}
+      <div class="form-wrap"><form class="form" id="postForm" novalidate>
+        <div class="row2"><div class="fld"><label for="p-title">Title</label><input id="p-title" required placeholder="Junior Data Analyst"><div class="err"></div></div>
+          <div class="fld"><label for="p-org">Organisation</label><input id="p-org" required placeholder="Company or university"><div class="err"></div></div></div>
+        <div class="row2"><div class="fld"><label for="p-type">Type</label><select id="p-type">${Object.entries(KINDS).map(([k, v]) => `<option value="${k}">${v.one}</option>`).join('')}</select></div>
+          <div class="fld"><label for="p-mode">Work mode</label><select id="p-mode"><option>On-site</option><option>Hybrid</option><option>Remote</option></select></div></div>
+        <div class="row2"><div class="fld"><label for="p-loc">Location</label><input id="p-loc" required placeholder="Lahore, Pakistan"><div class="err"></div></div>
+          <div class="fld"><label for="p-due">Deadline <small>(optional)</small></label><input id="p-due" type="date"></div></div>
+        <div class="row2"><div class="fld"><label for="p-pay">Pay or funding <small>(optional)</small></label><input id="p-pay" placeholder="PKR 80,000 / month"></div>
+          <div class="fld"><label for="p-url">Application link</label><input id="p-url" type="url" required placeholder="https://"><div class="err"></div></div></div>
+        <div class="fld"><label for="p-desc">Short description</label><textarea id="p-desc" required placeholder="Two or three sentences on the role and who should apply."></textarea><div class="err"></div></div>
+        <div class="fld"><label for="p-email">Your work email</label><input id="p-email" type="email" required placeholder="you@company.com"><div class="err"></div></div>
+        <div><button class="btn btn-blue btn-lg" type="submit">Submit for review</button></div><div id="postOk"></div></form>
+      <aside class="side"><div class="box"><h3>Why post here</h3><div class="steps"><div class="step">Free to post, free to read.</div><div class="step">Read in 127 countries, most of all Pakistan.</div><div class="step">Applicants go straight to your own application page.</div></div></div>
+        <div class="box"><h3>Review</h3><p style="color:var(--muted);font-size:14px">We check that the link is official and the deadline is real. Most listings go live within a day.</p></div></aside></div></div>`;
+    $('#postForm').addEventListener('submit', e => {
+      e.preventDefault(); if (!validate(e.target)) return;
+      const v = id => $('#' + id).value.trim();
+      const demo = { slug: 'preview', href: v('p-url'), kind: v('p-type'), title: v('p-title'), org: v('p-org'), loc: v('p-loc'), mode: v('p-mode'), wm: v('p-mode'), country: '', isNew: true, salary: null,
+        dueDate: v('p-due') ? new Date(v('p-due') + 'T00:00:00') : null };
+      if (demo.dueDate) { demo.left = Math.round((demo.dueDate - today) / DAY); demo.soon = demo.left >= 0 && demo.left <= 14; }
+      $('#postOk').innerHTML = `<div class="ok">Preview only: nothing was submitted. Here is how your listing would look.</div><div class="list" style="margin-top:10px">${row(demo)}</div>`;
+    });
+  }
+  function signin() {
+    app.innerHTML = `<div class="wrap"><div class="auth"><h1 id="authT">Welcome back</h1><p class="sub">Save listings across devices and get deadline reminders.</p>
+      <form class="form" id="authForm" novalidate><div class="seg" role="tablist"><button type="button" aria-selected="true" data-m="in">Sign in</button><button type="button" aria-selected="false" data-m="up">Create account</button></div>
+        <div class="fld" id="nameF" hidden><label for="a-name">Full name</label><input id="a-name" placeholder="Ayesha Khan"></div>
+        <div class="fld"><label for="a-email">Email</label><input id="a-email" type="email" required placeholder="you@example.com"><div class="err"></div></div>
+        <div class="fld"><label for="a-pass">Password</label><input id="a-pass" type="password" required minlength="8" placeholder="At least 8 characters"><div class="err"></div></div>
+        <button class="btn btn-blue btn-lg" type="submit" id="authBtn">Sign in</button><div class="divider">or</div>
+        <button class="btn btn-lg" type="button" id="googleBtn">Continue with Google</button><div id="authOk"></div></form></div></div>`;
+    document.querySelectorAll('.seg button').forEach(b => b.onclick = () => { const m = b.dataset.m; document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-selected', x === b));
+      $('#nameF').hidden = m === 'in'; $('#authT').textContent = m === 'in' ? 'Welcome back' : 'Create your account'; $('#authBtn').textContent = m === 'in' ? 'Sign in' : 'Create account'; });
+    const done = () => { $('#authOk').innerHTML = '<div class="ok">Preview only: accounts are not connected in this redesign.</div>'; };
+    $('#googleBtn').onclick = done;
+    $('#authForm').addEventListener('submit', e => { e.preventDefault(); const pw = $('#a-pass'); let ok = validate(e.target);
+      if (pw.value && pw.value.length < 8) { pw.parentElement.querySelector('.err').textContent = 'Use at least 8 characters.'; ok = false; } if (ok) done(); });
+  }
+  function about() {
+    app.innerHTML = `<div class="wrap">${pageHead('<span>About</span>', 'i-info', 'Job', 'About SearchOn.me', 'A free hub that helps students and fresh graduates find jobs, internships, scholarships and hackathons, with practical guides for applying.')}
+      <div class="stats"><div class="stat k-Job"><b>1,414</b><small>open listings</small></div><div class="stat k-Internship"><b>127</b><small>countries reading</small></div><div class="stat k-Hackathon"><b>${GUIDES.length}</b><small>free guides</small></div><div class="stat k-Fellowship"><b>${FYP.length}</b><small>FYP ideas</small></div></div>
+      <div class="detail" style="margin-top:14px"><div class="prose"><h2>How listings are chosen</h2><div class="steps"><div class="step">We collect opportunities from official sources: career pages, universities and program websites.</div>
+        <div class="step">Each listing is checked for a working official link and a real deadline.</div><div class="step">Listings link straight to the organiser. We never take applications or fees.</div></div>
+        <h2>Who it is for</h2><p>Students and graduates in Pakistan first, and anyone looking for opportunities open to international applicants.</p></div>
+      <aside class="side"><div class="box"><h3>Get in touch</h3><p style="color:var(--muted);font-size:14px">Questions, corrections or partnership ideas.</p><a class="btn btn-blue btn-lg" style="width:100%;margin-top:12px" href="#contact">Contact us</a></div></aside></div></div>`;
+  }
+  function contact() {
+    app.innerHTML = `<div class="wrap">${pageHead('<span>Contact</span>', 'i-mail', 'Hackathon', 'Contact us', 'Report a broken link, suggest an opportunity or ask a question. We reply within two working days.')}
+      <div class="form-wrap"><form class="form" id="cForm" novalidate>
+        <div class="row2"><div class="fld"><label for="c-name">Name</label><input id="c-name" required><div class="err"></div></div><div class="fld"><label for="c-email">Email</label><input id="c-email" type="email" required><div class="err"></div></div></div>
+        <div class="fld"><label for="c-topic">Topic</label><select id="c-topic"><option>Report a listing</option><option>Suggest an opportunity</option><option>Partnership</option><option>Something else</option></select></div>
+        <div class="fld"><label for="c-msg">Message</label><textarea id="c-msg" required></textarea><div class="err"></div></div>
+        <div><button class="btn btn-blue btn-lg" type="submit">Send message</button></div><div id="cOk"></div></form>
+      <aside class="side"><div class="box"><h3>Before you write</h3><p style="color:var(--muted);font-size:14px">For questions about a specific opportunity, contact the organiser through the official link on the listing.</p></div></aside></div></div>`;
+    $('#cForm').addEventListener('submit', e => { e.preventDefault(); if (validate(e.target)) $('#cOk').innerHTML = '<div class="ok">Preview only: your message was not sent.</div>'; });
+  }
+  function notFound() { app.innerHTML = `<div class="wrap"><div class="empty" style="margin-top:40px;padding:60px 16px"><b style="font:500 28px var(--serif)">Page not found</b>That link may be out of date.<br><a class="btn btn-blue" href="#home">Go home</a></div></div>`; }
+
+  function route() {
+    const h = decodeURIComponent(location.hash.slice(1));
+    $('#menu').classList.remove('open'); $('#menuBtn').setAttribute('aria-expanded', 'false');
+    if (!h || h === 'home') home();
+    else if (h === 'opportunities') listPage('All');
+    else if (ROUTE_KIND[h]) listPage(ROUTE_KIND[h]);
+    else if (h.startsWith('l-')) detail(h.slice(2));
+    else if (h === 'guides') guides();
+    else if (h.startsWith('g-')) guide(h.slice(2));
+    else if (h === 'fyp') fyp();
+    else if (h.startsWith('f-')) fypDetail(h.slice(2));
+    else ({ saved: savedPage, post, signin, about, contact }[h] || notFound)();
+    document.querySelectorAll('#links a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + h));
+    window.scrollTo(0, 0);
+  }
+  $('#menuBtn').onclick = () => { const o = $('#menu').classList.toggle('open'); $('#menuBtn').setAttribute('aria-expanded', o); };
+  addEventListener('hashchange', route);
+  route();
 })();
 </script>
